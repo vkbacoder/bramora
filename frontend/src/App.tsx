@@ -1,66 +1,44 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router";
-import SignIn from "./pages/AuthPages/SignIn";
-import SignUp from "./pages/AuthPages/SignUp";
-import NotFound from "./pages/Admin/OtherPage/NotFound";
-import UserProfiles from "./pages/UserProfiles";
-import Videos from "./pages/UiElements/Videos";
-import Images from "./pages/UiElements/Images";
-import Alerts from "./pages/UiElements/Alerts";
-import Badges from "./pages/UiElements/Badges";
-import Avatars from "./pages/UiElements/Avatars";
-import Buttons from "./pages/UiElements/Buttons";
-import LineChart from "./pages/Admin/Charts/LineChart";
-import BarChart from "./pages/Admin/Charts/BarChart";
-import Calendar from "./pages/Calendar";
-import BasicTables from "./pages/Admin/Tables/BasicTables";
-import FormElements from "./pages/Admin/Forms/FormElements";
-import Blank from "./pages/Blank";
-import AppLayout from "./layout/AppLayout";
-import { ScrollToTop } from "./components/Common/ScrollToTop";
-import Home from "./pages/Admin/Dashboard/Home";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ScrollToTop } from './components/Common/ScrollToTop';
+
+// --- Layouts ---
+import AppLayout from './layout/AdminLayout';
+import UserLayout from './layout/UserLayout';
+
+// --- Route Components ---
+import AdminRoutes from './routes/AdminRoutes';
+import UserRoutes from './routes/UserRoutes';
+
+// --- Standalone Pages (Auth) ---
+import SignIn from './pages/AuthPages/SignIn';
+import SignUp from './pages/AuthPages/SignUp';
+import NotFound from './pages/Admin/OtherPage/NotFound';
 
 export default function App() {
   return (
-    <>
-      <Router>
-        <ScrollToTop />
-        <Routes>
-          {/* Dashboard Layout */}
-          <Route element={<AppLayout />}>
-            <Route index path="/" element={<Home />} />
+    <Router>
+      <ScrollToTop />
+      <Routes>
+        {/* === 1. ADMIN ROUTES === */}
+        {/* All routes starting with /admin use AppLayout */}
+        <Route path="/admin/*" element={<AppLayout />}>
+          <Route path="*" element={<AdminRoutes />} />
+        </Route>
 
-            {/* Others Page */}
-            <Route path="/profile" element={<UserProfiles />} />
-            <Route path="/calendar" element={<Calendar />} />
-            <Route path="/blank" element={<Blank />} />
+        {/* === 2. USER ROUTES === */}
+        {/* All other routes use UserLayout */}
+        <Route path="/*" element={<UserLayout />}>
+          <Route path="*" element={<UserRoutes />} />
+        </Route>
 
-            {/* Forms */}
-            <Route path="/form-elements" element={<FormElements />} />
+        {/* === 3. AUTH ROUTES === */}
+        {/* These routes have no layout */}
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
 
-            {/* Tables */}
-            <Route path="/basic-tables" element={<BasicTables />} />
-
-            {/* Ui Elements */}
-            <Route path="/alerts" element={<Alerts />} />
-            <Route path="/avatars" element={<Avatars />} />
-            <Route path="/badge" element={<Badges />} />
-            <Route path="/buttons" element={<Buttons />} />
-            <Route path="/images" element={<Images />} />
-            <Route path="/videos" element={<Videos />} />
-
-            {/* Charts */}
-            <Route path="/line-chart" element={<LineChart />} />
-            <Route path="/bar-chart" element={<BarChart />} />
-          </Route>
-
-          {/* Auth Layout */}
-          <Route path="/signin" element={<SignIn />} />
-          <Route path="/signup" element={<SignUp />} />
-
-          {/* Fallback Route */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Router>
-    </>
+        {/* === 4. FALLBACK ROUTE === */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Router>
   );
 }
