@@ -1,24 +1,25 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql import text  # For a simple test query
+from sqlalchemy.sql import text
 
 from app.db.session import get_db, engine
 from app.db.base import Base
+from app.api.v1.api import api_router  # <-- 1. IMPORT THE MAIN API ROUTER
 
 # Create the main FastAPI app instance
 app = FastAPI(title="E-Commerce API")
 
 
 # --- Lifespan Event ---
-# This code runs when your app starts and stops
 @app.on_event("startup")
 async def on_startup():
-    # This will create your database tables
-    # (Only runs if the tables don't exist)
     async with engine.begin() as conn:
-        # Use this if you want to drop and recreate tables on every start (for dev)
-        # await conn.run_sync(Base.metadata.drop_all) 
         await conn.run_sync(Base.metadata.create_all)
+
+
+# --- Include API Routers ---
+# This line includes all routes from app/api/v1/api.py
+app.include_router(api_router, prefix="/api/v1") # <-- 2. INCLUDE THE MAIN ROUTER
 
 
 # --- API Routes ---
