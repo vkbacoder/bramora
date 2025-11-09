@@ -1,4 +1,17 @@
+# Dependencies
+# Never commit node_modules!
+node_modules/
+
+# Build output
+# Default for Create React App
+build/
+# Default for Vite and many custom configs
+dist/
+dist-ssr/
+.next/
+
 # Logs
+# Your provided list
 logs
 *.log
 npm-debug.log*
@@ -7,18 +20,34 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Local environment variables
+# This is critical for keeping secrets (API keys, etc.) safe
+.env.local
+.env.*.local
 *.local
 
+# Temporary files and caches
+.DS_Store
+Thumbs.db
+.cache
+.npm
+.yarn-cache
+
+# Test reports and coverage
+coverage/
+.nyc_output/
+junit.xml
+
 # Editor directories and files
+# Your provided list, which is great
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# TypeScript cache file
+*.tsbuildinfo
