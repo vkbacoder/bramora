@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext'; // 1. Import useCart
+import { useCart } from '../../context/CartContext';
 import { Icon } from '@iconify/react';
-import MobileMenu from './MobileMenu'; 
+import MobileMenu from './MobileMenu';
+import UserThemeToggle from './UserThemeToggle'; // 1. Import the theme toggle
 
 export default function UserHeader() {
   const { user, logout } = useAuth();
-  const { cartCount } = useCart(); // 2. Get the dynamic cart count
+  const { cartCount } = useCart(); 
   
   // State for desktop profile dropdown
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -15,6 +16,9 @@ export default function UserHeader() {
   
   // State for the mobile menu drawer
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // You can add state for a search modal here
+  // const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // Effect to close desktop dropdown
   useEffect(() => {
@@ -81,24 +85,32 @@ export default function UserHeader() {
           {/* Icons (Right Side) */}
           <div className="header-icons" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
             
-            {/* 3. ADDED: Wishlist Icon */}
+            {/* 2. ADDED: Search Icon */}
+            <button 
+              style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex' }}
+              // onClick={() => setIsSearchOpen(true)}
+              aria-label="Search"
+            >
+              <Icon icon="mdi:search" fontSize={24} />
+            </button>
+            
+            {/* 3. ADDED: Theme Toggle */}
+            <UserThemeToggle />
+            
             <Link to="/wishlist" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
               <Icon icon="mdi:heart-outline" fontSize={24} />
-              {/* You can add a WishlistContext later to make this count dynamic */}
               <span className="hidden sm:block" style={{ fontWeight: 600 }}>(0)</span>
             </Link>
 
-            {/* 4. UPDATED: Cart Icon (Visible on all sizes) */}
             <Link to="/cart" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
               <Icon icon="mdi:cart-outline" fontSize={24} />
-              {/* This now uses the dynamic count from CartContext */}
               <span className="hidden sm:block" style={{ fontWeight: 600 }}>({cartCount})</span>
             </Link>
             
             {/* Desktop-Only Auth Links (Profile Dropdown / Sign In) */}
             <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '20px' }}>
               {user ? (
-                // If logged in, show profile dropdown
+                // ... (Profile Dropdown JSX - no changes) ...
                 <div className="profile-dropdown" style={{ position: 'relative' }} ref={dropdownRef}>
                   <button 
                     onClick={() => setIsProfileOpen(!isProfileOpen)} 
@@ -107,21 +119,13 @@ export default function UserHeader() {
                     <Icon icon="mdi:account-circle" fontSize={28} />
                   </button>
 
-                  {/* Dropdown Menu */}
                   {isProfileOpen && (
                     <div 
                       className="dropdown-menu" 
                       style={{
-                        position: 'absolute',
-                        right: 0,
-                        top: '45px',
-                        background: 'white',
-                        border: '1px solid #eee',
-                        borderRadius: '8px',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                        minWidth: '160px',
-                        zIndex: 10,
-                        overflow: 'hidden'
+                        position: 'absolute', right: 0, top: '45px', background: 'white',
+                        border: '1px solid #eee', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                        minWidth: '160px', zIndex: 10, overflow: 'hidden'
                       }}
                     >
                       <ul style={{ listStyle: 'none', padding: '8px', margin: 0 }}>
@@ -140,7 +144,7 @@ export default function UserHeader() {
                   )}
                 </div>
               ) : (
-                // If logged out, show Sign In link
+                // ... (Sign In Link JSX - no changes) ...
                 <Link 
                   to="/signin" 
                   style={{ textDecoration: 'none', fontWeight: 600, color: '#333' }}
@@ -156,6 +160,9 @@ export default function UserHeader() {
 
       {/* Render the Mobile Menu */}
       <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+
+      {/* You can render a SearchModal here */}
+      {/* <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} /> */}
     </>
   );
 }
