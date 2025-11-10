@@ -1,7 +1,7 @@
-import PageBreadcrumb from "../../../components/common/PageBreadCrumb";
-import ComponentCard from "../../../components/common/ComponentCard";
-import PageMeta from "../../../components/common/PageMeta";
-import BasicTableOne from "../../../components/tables/BasicTables/BasicTableOne";
+import PageBreadcrumb from "../../../components/Common/PageBreadCrumb";
+import ComponentCard from "../../../components/Common/ComponentCard";
+import PageMeta from "../../../components/Common/PageMeta";
+import BasicTableOne from "../../../components/Admin/tables/BasicTables/BasicTableOne";
 
 export default function BasicTables() {
   return (

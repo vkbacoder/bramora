@@ -1,21 +1,20 @@
-import { Outlet } from "react-router";
+import { Outlet } from 'react-router-dom';
+import UserHeader from '../components/User/UserHeader'; // Import new header
+import UserFooter from '../components/User/UserFooter'; // Import new footer
 
-// This is a simple placeholder. We will add a User Navbar here later.
 export default function UserLayout() {
   return (
-    <div className="user-ecommerce-site">
-      <header style={{ padding: '20px', background: '#f1f1f1', borderBottom: '1px solid #ccc' }}>
-        <p>Public User Navbar (Logo, Search, Cart Icon)</p>
-      </header>
+    <div className="user-site-wrapper">
+      {/* 1. Add your new User Header */}
+      <UserHeader />
 
-      <main style={{ padding: '20px' }}>
-        {/* This <Outlet> will render the UserHomePage, ProductPage, etc. */}
+      {/* 2. This renders the current page (e.g., HomePage, ProductPage) */}
+      <main>
         <Outlet />
       </main>
 
-      <footer style={{ padding: '20px', background: '#333', color: 'white' }}>
-        <p>Public User Footer</p>
-      </footer>
+      {/* 3. Add your new User Footer */}
+      <UserFooter />
     </div>
   );
 }

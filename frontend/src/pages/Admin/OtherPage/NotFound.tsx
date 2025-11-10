@@ -1,6 +1,6 @@
-import GridShape from "../../../components/common/GridShape";
+import GridShape from "../../../components/Common/GridShape";
 import { Link } from "react-router";
-import PageMeta from "../../../components/common/PageMeta";
+import PageMeta from "../../../components/Common/PageMeta";
 
 export default function NotFound() {
   return (

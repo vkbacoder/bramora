@@ -9,9 +9,9 @@ import { SuccessfullLogin } from "./AuthDialog/SuccessfulLogin";
 import { useAuth } from "../../context/AuthContext";
 
 import { EyeCloseIcon, EyeIcon } from "../../icons";
-import Label from "../form/Label"; 
-import Input from "../form/input/InputField";
-import Checkbox from "../form/input/Checkbox";
+import Label from "../Admin/form/Label"; 
+import Input from "../Admin/form/input/InputField";
+import Checkbox from "../Admin/form/input/Checkbox";
 import Button from "../Admin/ui/button/Button";
 
 // ... (Interfaces and ErrorHandler class are unchanged) ...

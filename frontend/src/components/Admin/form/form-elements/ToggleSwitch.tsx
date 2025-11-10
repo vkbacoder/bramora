@@ -1,4 +1,4 @@
-import ComponentCard from "../../common/ComponentCard";
+import ComponentCard from "../../../Common/ComponentCard";
 import Switch from "../switch/Switch";
 
 export default function ToggleSwitch() {

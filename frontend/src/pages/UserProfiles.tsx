@@ -1,8 +1,8 @@
-import PageBreadcrumb from "../components/common/PageBreadCrumb";
-import UserMetaCard from "../components/UserProfile/UserMetaCard";
-import UserInfoCard from "../components/UserProfile/UserInfoCard";
-import UserAddressCard from "../components/UserProfile/UserAddressCard";
-import PageMeta from "../components/common/PageMeta";
+import PageBreadcrumb from "../components/Common/PageBreadCrumb";
+import UserMetaCard from "../components/Admin/UserProfile/UserMetaCard";
+import UserInfoCard from "../components/Admin/UserProfile/UserInfoCard";
+import UserAddressCard from "../components/Admin/UserProfile/UserAddressCard";
+import PageMeta from "../components/Common/PageMeta";
 
 export default function UserProfiles() {
   return (

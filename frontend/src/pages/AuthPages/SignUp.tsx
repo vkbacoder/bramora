@@ -1,4 +1,4 @@
-import PageMeta from "../../components/Admin/Common/PageMeta";
+import PageMeta from "../../components/common/PageMeta";
 import AuthLayout from "../../layout/AuthPageLayout";
 import SignUpForm from "../../components/Auth/SignUpForm";
 

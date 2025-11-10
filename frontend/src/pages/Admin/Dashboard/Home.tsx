@@ -4,7 +4,7 @@ import StatisticsChart from "../../../components/Admin/ecommerce/StatisticsChart
 import MonthlyTarget from "../../../components/Admin/ecommerce/MonthlyTarget";
 import RecentOrders from "../../../components/Admin/ecommerce/RecentOrders";
 import DemographicCard from "../../../components/Admin/ecommerce/DemographicCard";
-import PageMeta from "../../../components/common/PageMeta";
+import PageMeta from "../../../components/Common/PageMeta";
 
 export default function Home() {
   return (

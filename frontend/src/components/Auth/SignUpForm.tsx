@@ -6,8 +6,8 @@ import { FailedLogin } from "./AuthDialog/FailedLogin"; // Use aliased path
 import { UserRegistered } from "./AuthDialog/UserRegistered"; // Use aliased path
 // --- END MODIFIED IMPORTS ---
 import { EyeCloseIcon, EyeIcon } from "../../icons"; // Removed unused ChevronLeftIcon
-import Label from "../form/Label";
-import Input from "../form/input/InputField";
+import Label from "../Admin/form/Label";
+import Input from "../Admin/form/input/InputField";
 import Button from "../Admin/ui/button/Button";
 
 // This interface can be moved to a shared `types` folder
