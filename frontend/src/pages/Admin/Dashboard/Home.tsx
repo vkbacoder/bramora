@@ -1,9 +1,9 @@
-import EcommerceMetrics from "../../../components/ecommerce/EcommerceMetrics";
-import MonthlySalesChart from "../../../components/ecommerce/MonthlySalesChart";
-import StatisticsChart from "../../../components/ecommerce/StatisticsChart";
-import MonthlyTarget from "../../../components/ecommerce/MonthlyTarget";
-import RecentOrders from "../../../components/ecommerce/RecentOrders";
-import DemographicCard from "../../../components/ecommerce/DemographicCard";
+import EcommerceMetrics from "../../../components/Admin/ecommerce/EcommerceMetrics";
+import MonthlySalesChart from "../../../components/Admin/ecommerce/MonthlySalesChart";
+import StatisticsChart from "../../../components/Admin/ecommerce/StatisticsChart";
+import MonthlyTarget from "../../../components/Admin/ecommerce/MonthlyTarget";
+import RecentOrders from "../../../components/Admin/ecommerce/RecentOrders";
+import DemographicCard from "../../../components/Admin/ecommerce/DemographicCard";
 import PageMeta from "../../../components/common/PageMeta";
 
 export default function Home() {

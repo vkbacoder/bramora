@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import PageMeta from "../../components/common/PageMeta";
+import PageMeta from "../../components/Admin/Common/PageMeta";
 import AuthLayout from "../../layout/AuthPageLayout";
 import SignInForm from "../../components/Auth/SignInForm";
 import { useAuth } from "../../context/AuthContext"; // 1. Import useAuth

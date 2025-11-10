@@ -8,7 +8,7 @@ import { UserRegistered } from "./AuthDialog/UserRegistered"; // Use aliased pat
 import { EyeCloseIcon, EyeIcon } from "../../icons"; // Removed unused ChevronLeftIcon
 import Label from "../form/Label";
 import Input from "../form/input/InputField";
-import Button from "../ui/button/Button";
+import Button from "../Admin/ui/button/Button";
 
 // This interface can be moved to a shared `types` folder
 interface ValidationErrors {
