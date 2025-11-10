@@ -4,7 +4,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { Icon } from '@iconify/react';
 import MobileMenu from './MobileMenu';
-import UserThemeToggle from './UserThemeToggle'; // 1. Import the theme toggle
+import UserThemeToggle from './UserThemeToggle';
+import SearchModal from './SearchModal'; // 1. Import SearchModal
 
 export default function UserHeader() {
   const { user, logout } = useAuth();
@@ -17,8 +18,8 @@ export default function UserHeader() {
   // State for the mobile menu drawer
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // You can add state for a search modal here
-  // const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // 2. Add state for the search modal
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // Effect to close desktop dropdown
   useEffect(() => {
@@ -85,16 +86,15 @@ export default function UserHeader() {
           {/* Icons (Right Side) */}
           <div className="header-icons" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
             
-            {/* 2. ADDED: Search Icon */}
+            {/* 3. Wire up the Search Icon */}
             <button 
               style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex' }}
-              // onClick={() => setIsSearchOpen(true)}
+              onClick={() => setIsSearchOpen(true)} // This line is now active!
               aria-label="Search"
             >
               <Icon icon="mdi:search" fontSize={24} />
             </button>
             
-            {/* 3. ADDED: Theme Toggle */}
             <UserThemeToggle />
             
             <Link to="/wishlist" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
@@ -110,7 +110,7 @@ export default function UserHeader() {
             {/* Desktop-Only Auth Links (Profile Dropdown / Sign In) */}
             <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '20px' }}>
               {user ? (
-                // ... (Profile Dropdown JSX - no changes) ...
+                // ... (Profile Dropdown JSX) ...
                 <div className="profile-dropdown" style={{ position: 'relative' }} ref={dropdownRef}>
                   <button 
                     onClick={() => setIsProfileOpen(!isProfileOpen)} 
@@ -144,7 +144,7 @@ export default function UserHeader() {
                   )}
                 </div>
               ) : (
-                // ... (Sign In Link JSX - no changes) ...
+                // ... (Sign In Link JSX) ...
                 <Link 
                   to="/signin" 
                   style={{ textDecoration: 'none', fontWeight: 600, color: '#333' }}
@@ -161,8 +161,8 @@ export default function UserHeader() {
       {/* Render the Mobile Menu */}
       <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
 
-      {/* You can render a SearchModal here */}
-      {/* <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} /> */}
+      {/* 4. Render the SearchModal */}
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );
 }
