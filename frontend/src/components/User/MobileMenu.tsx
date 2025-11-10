@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useCart } from '../../context/CartContext'; // 1. Import useCart
 import { Icon } from '@iconify/react';
 
 interface MobileMenuProps {
@@ -9,6 +10,7 @@ interface MobileMenuProps {
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const { user, logout } = useAuth();
+  const { cartCount } = useCart(); // 2. Get cart count
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -27,14 +29,16 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     position: 'fixed',
     top: 0,
     left: 0,
-    width: '280px', // Drawer width
+    width: '280px',
     height: '100%',
     background: 'white',
     boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-    zIndex: 1001, // Above backdrop
+    zIndex: 1001,
     transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
     transition: 'transform 0.3s ease-out',
     padding: '20px',
+    display: 'flex', // 3. Added flex column layout
+    flexDirection: 'column',
   };
 
   const backdropStyle: React.CSSProperties = {
@@ -51,13 +55,20 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   };
 
   const linkStyle: React.CSSProperties = {
-    display: 'block',
+    display: 'flex', // Use flex to align items
+    justifyContent: 'space-between', // Aligns count to the right
+    alignItems: 'center',
     padding: '12px 0',
     fontSize: '18px',
     fontWeight: 500,
     color: '#333',
     textDecoration: 'none',
     borderBottom: '1px solid #f0f0f0',
+    width: '100%',
+    background: 'none',
+    border: 'none',
+    textAlign: 'left',
+    cursor: 'pointer',
   };
 
   return (
@@ -75,34 +86,54 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
 
         {/* Navigation Links */}
-        <nav>
+        <nav style={{ flexGrow: 1 }}> {/* 4. Allow nav to grow */}
           <ul style={{ listStyle: 'none', padding: 0 }}>
             <li>
-              <button onClick={() => handleLinkClick('/')} style={linkStyle}>Home</button>
+              <button onClick={() => handleLinkClick('/')} style={linkStyle}>
+                <span>Home</span>
+              </button>
             </li>
             <li>
-              <button onClick={() => handleLinkClick('/shop')} style={linkStyle}>Shop</button>
+              <button onClick={() => handleLinkClick('/shop')} style={linkStyle}>
+                <span>Shop</span>
+              </button>
             </li>
             <li>
-              <button onClick={() => handleLinkClick('/about')} style={linkStyle}>About</button>
+              <button onClick={() => handleLinkClick('/about')} style={linkStyle}>
+                <span>About</span>
+              </button>
+            </li>
+            {/* 5. ADDED Cart and Wishlist */}
+            <li>
+              <button onClick={() => handleLinkClick('/cart')} style={linkStyle}>
+                <span>Cart</span>
+                <span style={{ fontWeight: 600, color: '#059669' }}>({cartCount})</span>
+              </button>
+            </li>
+            <li>
+              <button onClick={() => handleLinkClick('/wishlist')} style={linkStyle}>
+                <span>Wishlist</span>
+                {/* We can add a dynamic count here later */}
+                <span style={{ fontWeight: 600, color: '#555' }}>(0)</span>
+              </button>
             </li>
           </ul>
         </nav>
 
-        {/* Auth Links */}
+        {/* Auth Links (pushed to bottom) */}
         <div style={{ marginTop: '30px' }}>
           {user ? (
             <>
               <button onClick={() => handleLinkClick('/profile')} style={linkStyle}>
-                Profile
+                <span>Profile</span>
               </button>
               <button onClick={handleLogout} style={linkStyle}>
-                Logout
+                <span>Logout</span>
               </button>
             </>
           ) : (
             <button onClick={() => handleLinkClick('/signin')} style={linkStyle}>
-              Sign In / Register
+              <span>Sign In / Register</span>
             </button>
           )}
         </div>

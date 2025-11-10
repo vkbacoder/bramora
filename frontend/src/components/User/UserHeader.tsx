@@ -1,17 +1,19 @@
 import { Link } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { useCart } from '../../context/CartContext'; // 1. Import useCart
 import { Icon } from '@iconify/react';
-import MobileMenu from './MobileMenu'; // 1. Import the new MobileMenu
+import MobileMenu from './MobileMenu'; 
 
 export default function UserHeader() {
   const { user, logout } = useAuth();
+  const { cartCount } = useCart(); // 2. Get the dynamic cart count
   
   // State for desktop profile dropdown
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   
-  // 2. State for the mobile menu drawer
+  // State for the mobile menu drawer
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Effect to close desktop dropdown
@@ -39,8 +41,6 @@ export default function UserHeader() {
     color: '#333'
   };
 
-  // Unused style variables were removed here.
-
   return (
     <>
       <header className="user-header" style={{ 
@@ -53,9 +53,9 @@ export default function UserHeader() {
       }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           
-          {/* 4. Hamburger Icon (Mobile Only) */}
+          {/* Hamburger Icon (Mobile Only) */}
           <button 
-            className="lg:hidden" // Use CSS/Tailwind to hide on large screens
+            className="lg:hidden"
             onClick={() => setIsMobileMenuOpen(true)}
             style={{ background: 'none', border: 'none', cursor: 'pointer' }}
           >
@@ -67,8 +67,8 @@ export default function UserHeader() {
             <h1 style={{ fontWeight: 800, fontSize: '24px' }}>Brahmos</h1>
           </Link>
 
-          {/* 5. Desktop Navigation (Desktop Only) */}
-          <nav className="hidden lg:flex" // Use CSS/Tailwind to hide on small screens
+          {/* Desktop Navigation (Desktop Only) */}
+          <nav className="hidden lg:flex"
             style={{ flexGrow: 1, justifyContent: 'center' }}
           >
             <ul style={{ display: 'flex', gap: '24px', listStyle: 'none' }}>
@@ -81,13 +81,21 @@ export default function UserHeader() {
           {/* Icons (Right Side) */}
           <div className="header-icons" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
             
-            {/* Cart Icon (Visible on all sizes) */}
-            <Link to="/cart" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
-              <Icon icon="mdi:cart" fontSize={24} />
+            {/* 3. ADDED: Wishlist Icon */}
+            <Link to="/wishlist" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
+              <Icon icon="mdi:heart-outline" fontSize={24} />
+              {/* You can add a WishlistContext later to make this count dynamic */}
               <span className="hidden sm:block" style={{ fontWeight: 600 }}>(0)</span>
             </Link>
+
+            {/* 4. UPDATED: Cart Icon (Visible on all sizes) */}
+            <Link to="/cart" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
+              <Icon icon="mdi:cart-outline" fontSize={24} />
+              {/* This now uses the dynamic count from CartContext */}
+              <span className="hidden sm:block" style={{ fontWeight: 600 }}>({cartCount})</span>
+            </Link>
             
-            {/* 6. Desktop-Only Auth Links (Profile Dropdown / Sign In) */}
+            {/* Desktop-Only Auth Links (Profile Dropdown / Sign In) */}
             <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '20px' }}>
               {user ? (
                 // If logged in, show profile dropdown
@@ -146,7 +154,7 @@ export default function UserHeader() {
         </div>
       </header>
 
-      {/* 7. Render the Mobile Menu */}
+      {/* Render the Mobile Menu */}
       <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
     </>
   );

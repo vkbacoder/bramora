@@ -8,14 +8,14 @@ import ProfileDetails from '../pages/User/ProfileDetails';
 import OrderHistory from '../pages/User/OrderHistory';
 import CartPage from '../pages/User/CartPage';
 import ProductDetailPage from '../pages/User/ProductDetailPage';
-
-// 1. Import the new CheckoutPage
 import CheckoutPage from '../pages/User/CheckoutPage';
+import OrderSuccessPage from '../pages/User/OrderSuccessPage';
+import SearchPage from '../pages/User/SearchPage';
+import AddressBook from '../pages/User/AddressBook';
+import ChangePassword from '../pages/User/ChangePassword';
 
-// --- Placeholders ---
-const SearchPagePlaceholder = () => <div>Search Results Page</div>;
-// We need this for the next step
-const OrderSuccessPagePlaceholder = () => <div>Order Successful!</div>; 
+// 1. Import the new WishlistPage
+import WishlistPage from '../pages/User/WishlistPage';
 
 export default function UserRoutes() {
   return (
@@ -24,22 +24,23 @@ export default function UserRoutes() {
       <Route index element={<HomePage />} />
       <Route path="shop" element={<ProductListPage />} />
       <Route path="about" element={<AboutPage />} />
-      <Route path="search" element={<SearchPagePlaceholder />} />
+      <Route path="search" element={<SearchPage />} />
       <Route path="product/:id" element={<ProductDetailPage />} />
 
       {/* === PROTECTED ROUTES === */}
       <Route element={<ProtectedRoute allowedRoles={['admin', 'user']} />}>
         <Route path="cart" element={<CartPage />} />
-        
-        {/* 2. Add the checkout route */}
         <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="order-success" element={<OrderSuccessPage />} />
         
-        {/* 3. Add the order success route */}
-        <Route path="order-success" element={<OrderSuccessPagePlaceholder />} />
+        {/* 2. Add the new wishlist route */}
+        <Route path="wishlist" element={<WishlistPage />} />
 
         <Route path="profile" element={<UserProfilePage />}>
           <Route index element={<ProfileDetails />} /> 
           <Route path="orders" element={<OrderHistory />} />
+          <Route path="addresses" element={<AddressBook />} />
+          <Route path="change-password" element={<ChangePassword />} />
         </Route>
         
       </Route>

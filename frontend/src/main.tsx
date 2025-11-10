@@ -1,26 +1,27 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter as Router } from "react-router-dom"; // 1. Import Router
+import { BrowserRouter as Router } from "react-router-dom";
 
 import "./index.css";
 import "swiper/swiper-bundle.css";
 import "flatpickr/dist/flatpickr.css";
 
 import App from "./App.tsx";
-import { AppWrapper } from "./components/common/PageMeta.tsx";
+import { AppWrapper } from "./components/Common/PageMeta.tsx";
 import { ThemeProvider } from "./context/ThemeContext.tsx";
-import { AuthProvider } from "./context/AuthContext.tsx"; // 2. Import AuthProvider
+import { AuthProvider } from "./context/AuthContext.tsx";
+import { CartProvider } from "./context/CartContext.tsx"; // 1. Import CartProvider
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {/* 3. Router must be the outer wrapper for hooks to work */}
     <Router>
       <ThemeProvider>
-        {/* 4. AuthProvider wraps your app */}
         <AuthProvider>
-          <AppWrapper>
-            <App />
-          </AppWrapper>
+          <CartProvider> {/* 2. Wrap your app with CartProvider */}
+            <AppWrapper>
+              <App />
+            </AppWrapper>
+          </CartProvider>
         </AuthProvider>
       </ThemeProvider>
     </Router>
