@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext'; // 1. Import useCart
+import { useCart } from '../../context/CartContext';
 import { Icon } from '@iconify/react';
 
 interface MobileMenuProps {
@@ -10,7 +10,7 @@ interface MobileMenuProps {
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const { user, logout } = useAuth();
-  const { cartCount } = useCart(); // 2. Get cart count
+  const { cartCount } = useCart();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -37,7 +37,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
     transition: 'transform 0.3s ease-out',
     padding: '20px',
-    display: 'flex', // 3. Added flex column layout
+    display: 'flex',
     flexDirection: 'column',
   };
 
@@ -55,8 +55,8 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   };
 
   const linkStyle: React.CSSProperties = {
-    display: 'flex', // Use flex to align items
-    justifyContent: 'space-between', // Aligns count to the right
+    display: 'flex',
+    justifyContent: 'space-between',
     alignItems: 'center',
     padding: '12px 0',
     fontSize: '18px',
@@ -86,7 +86,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
 
         {/* Navigation Links */}
-        <nav style={{ flexGrow: 1 }}> {/* 4. Allow nav to grow */}
+        <nav style={{ flexGrow: 1 }}>
           <ul style={{ listStyle: 'none', padding: 0 }}>
             <li>
               <button onClick={() => handleLinkClick('/')} style={linkStyle}>
@@ -103,7 +103,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 <span>About</span>
               </button>
             </li>
-            {/* 5. ADDED Cart and Wishlist */}
             <li>
               <button onClick={() => handleLinkClick('/cart')} style={linkStyle}>
                 <span>Cart</span>
@@ -113,7 +112,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <li>
               <button onClick={() => handleLinkClick('/wishlist')} style={linkStyle}>
                 <span>Wishlist</span>
-                {/* We can add a dynamic count here later */}
                 <span style={{ fontWeight: 600, color: '#555' }}>(0)</span>
               </button>
             </li>
