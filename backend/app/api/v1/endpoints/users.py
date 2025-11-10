@@ -7,8 +7,9 @@ from app.db.session import get_db
 from app.schemas.user import UserCreate, UserOut
 from app.schemas.token import Token # <-- 3. Import this
 from app.crud import user as crud_user
-from app.core.security import verify_password, create_access_token # <-- 4. Import these
-from app.core.config import settings # <-- 5. Import this
+from app.core.security import verify_password, create_access_token, get_current_user
+from app.core.config import settings
+from app.models.user import User # <-- 5. Import this
 
 router = APIRouter()
 
@@ -57,3 +58,14 @@ async def login_for_access_token(
     
     # 4. Return the token
     return {"access_token": access_token, "token_type": "bearer"}
+
+@router.get("/me", response_model=UserOut)
+async def read_users_me(
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Get the profile for the currently logged-in user.
+    """
+    # The 'get_current_user' dependency does all the work.
+    # If the code reaches this line, the user is authenticated.
+    return current_user

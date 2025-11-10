@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
+// FIX: Import from 'react-router-dom', not 'react-router'
+import { Link, useLocation } from "react-router-dom";
 
 // Assume these icons are imported from an icon library
 import {
@@ -25,67 +26,80 @@ type NavItem = {
   subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
 };
 
+// --- ALL PATHS UPDATED ---
 const navItems: NavItem[] = [
   {
     icon: <GridIcon />,
     name: "Dashboard",
-    subItems: [{ name: "Ecommerce", path: "/", pro: false }],
+    // CHANGED: path "/" to "/admin"
+    subItems: [{ name: "Ecommerce", path: "/admin", pro: false }],
   },
   {
     icon: <CalenderIcon />,
     name: "Calendar",
-    path: "/calendar",
+    // CHANGED: path "/calendar" to "/admin/calendar"
+    path: "/admin/calendar",
   },
   {
     icon: <UserCircleIcon />,
     name: "User Profile",
-    path: "/profile",
+    // CHANGED: path "/profile" to "/admin/profile"
+    path: "/admin/profile",
   },
   {
     name: "Forms",
     icon: <ListIcon />,
-    subItems: [{ name: "Form Elements", path: "/form-elements", pro: false }],
+    // CHANGED: path "/form-elements" to "/admin/forms"
+    subItems: [{ name: "Form Elements", path: "/admin/forms", pro: false }],
   },
   {
     name: "Tables",
     icon: <TableIcon />,
-    subItems: [{ name: "Basic Tables", path: "/basic-tables", pro: false }],
+    // CHANGED: path "/basic-tables" to "/admin/tables"
+    subItems: [{ name: "Basic Tables", path: "/admin/tables", pro: false }],
   },
   {
     name: "Pages",
     icon: <PageIcon />,
     subItems: [
-      { name: "Blank Page", path: "/blank", pro: false },
+      // CHANGED: path "/blank" to "/admin/blank"
+      { name: "Blank Page", path: "/admin/blank", pro: false },
+      // This route isn't in AdminRoutes, but is fine as a link
       { name: "404 Error", path: "/error-404", pro: false },
     ],
   },
 ];
 
+// --- ALL PATHS UPDATED ---
 const othersItems: NavItem[] = [
   {
     icon: <PieChartIcon />,
     name: "Charts",
     subItems: [
-      { name: "Line Chart", path: "/line-chart", pro: false },
-      { name: "Bar Chart", path: "/bar-chart", pro: false },
+      // CHANGED: path "/line-chart" to "/admin/charts/line"
+      { name: "Line Chart", path: "/admin/charts/line", pro: false },
+      // CHANGED: path "/bar-chart" to "/admin/charts/bar"
+      { name: "Bar Chart", path: "/admin/charts/bar", pro: false },
     ],
   },
   {
     icon: <BoxCubeIcon />,
     name: "UI Elements",
     subItems: [
-      { name: "Alerts", path: "/alerts", pro: false },
-      { name: "Avatar", path: "/avatars", pro: false },
-      { name: "Badge", path: "/badge", pro: false },
-      { name: "Buttons", path: "/buttons", pro: false },
-      { name: "Images", path: "/images", pro: false },
-      { name: "Videos", path: "/videos", pro: false },
+      // CHANGED: All paths prefixed with "/admin/ui"
+      { name: "Alerts", path: "/admin/ui/alerts", pro: false },
+      { name: "Avatar", path: "/admin/ui/avatars", pro: false },
+      { name: "Badge", path: "/admin/ui/badge", pro: false },
+      { name: "Buttons", path: "/admin/ui/buttons", pro: false },
+      { name: "Images", path: "/admin/ui/images", pro: false },
+      { name: "Videos", path: "/admin/ui/videos", pro: false },
     ],
   },
   {
     icon: <PlugInIcon />,
     name: "Authentication",
     subItems: [
+      // NO CHANGE: These are correct, they link out of the admin area
       { name: "Sign In", path: "/signin", pro: false },
       { name: "Sign Up", path: "/signup", pro: false },
     ],
@@ -105,7 +119,6 @@ const AppSidebar: React.FC = () => {
   );
   const subMenuRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
-  // const isActive = (path: string) => location.pathname === path;
   const isActive = useCallback(
     (path: string) => location.pathname === path,
     [location.pathname]
@@ -290,7 +303,7 @@ const AppSidebar: React.FC = () => {
           isExpanded || isMobileOpen
             ? "w-[290px]"
             : isHovered
-            ? "w-[290px]"
+            ? "w-[2N0px]"
             : "w-[90px]"
         }
         ${isMobileOpen ? "translate-x-0" : "-translate-x-full"}
@@ -303,7 +316,8 @@ const AppSidebar: React.FC = () => {
           !isExpanded && !isHovered ? "lg:justify-center" : "justify-start"
         }`}
       >
-        <Link to="/">
+        {/* CHANGED: Logo link to "/admin" */}
+        <Link to="/admin">
           {isExpanded || isHovered || isMobileOpen ? (
             <>
               <img

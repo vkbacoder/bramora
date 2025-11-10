@@ -1,6 +1,6 @@
 import PageMeta from "../../components/common/PageMeta";
-import AuthLayout from "./AuthPageLayout";
-import SignUpForm from "../../components/auth/SignUpForm";
+import AuthLayout from "../../layout/AuthPageLayout";
+import SignUpForm from "../../components/Auth/SignUpForm";
 
 export default function SignUp() {
   return (
