@@ -1,0 +1,112 @@
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { Icon } from '@iconify/react';
+
+interface MobileMenuProps {
+  isOpen: boolean;
+  onClose: () => void; // Function to close the menu
+}
+
+export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    onClose();
+    navigate('/'); // Navigate to home after logout
+  };
+
+  const handleLinkClick = (path: string) => {
+    onClose();
+    navigate(path);
+  };
+
+  // Styles
+  const menuStyle: React.CSSProperties = {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '280px', // Drawer width
+    height: '100%',
+    background: 'white',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+    zIndex: 1001, // Above backdrop
+    transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
+    transition: 'transform 0.3s ease-out',
+    padding: '20px',
+  };
+
+  const backdropStyle: React.CSSProperties = {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    background: 'rgba(0, 0, 0, 0.5)',
+    zIndex: 1000,
+    opacity: isOpen ? 1 : 0,
+    visibility: isOpen ? 'visible' : 'hidden',
+    transition: 'opacity 0.3s ease-out',
+  };
+
+  const linkStyle: React.CSSProperties = {
+    display: 'block',
+    padding: '12px 0',
+    fontSize: '18px',
+    fontWeight: 500,
+    color: '#333',
+    textDecoration: 'none',
+    borderBottom: '1px solid #f0f0f0',
+  };
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div style={backdropStyle} onClick={onClose} />
+      
+      {/* Menu Drawer */}
+      <div style={menuStyle}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <h2 style={{ fontWeight: 700, fontSize: '22px' }}>Brahmos</h2>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+            <Icon icon="mdi:close" fontSize={28} />
+          </button>
+        </div>
+
+        {/* Navigation Links */}
+        <nav>
+          <ul style={{ listStyle: 'none', padding: 0 }}>
+            <li>
+              <button onClick={() => handleLinkClick('/')} style={linkStyle}>Home</button>
+            </li>
+            <li>
+              <button onClick={() => handleLinkClick('/shop')} style={linkStyle}>Shop</button>
+            </li>
+            <li>
+              <button onClick={() => handleLinkClick('/about')} style={linkStyle}>About</button>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Auth Links */}
+        <div style={{ marginTop: '30px' }}>
+          {user ? (
+            <>
+              <button onClick={() => handleLinkClick('/profile')} style={linkStyle}>
+                Profile
+              </button>
+              <button onClick={handleLogout} style={linkStyle}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <button onClick={() => handleLinkClick('/signin')} style={linkStyle}>
+              Sign In / Register
+            </button>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
