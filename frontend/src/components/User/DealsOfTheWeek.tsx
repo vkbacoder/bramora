@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react'; // 1. Import hooks for timer
 
 const TimerBox = ({ value, label }: { value: string; label: string }) => (
-  <div className="bg-white rounded-lg p-4 w-20 text-center shadow-md">
-    <span className="text-3xl font-bold text-green-600">{value}</span>
-    <span className="text-sm text-gray-500 block">{label}</span>
+  <div className="w-20 rounded-lg bg-white p-4 text-center shadow-md dark:bg-gray-700">
+    <span className="block text-3xl font-bold text-green-600 dark:text-green-400">{value}</span>
+    <span className="block text-sm text-gray-500 dark:text-gray-400">{label}</span>
   </div>
 );
 
@@ -54,27 +54,26 @@ export default function DealsOfTheWeek() {
   }, [targetDate]);
 
   return (
-    <section className="bg-gray-50 py-20">
-      <div className="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+    <section className="bg-gray-50 py-20 dark:bg-gray-800">
+      <div className="container mx-auto flex flex-col items-center gap-12 px-4 md:flex-row">
         {/* Left Content (Text & Timer) */}
         <div className="flex-1">
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="mb-6 text-4xl font-bold text-gray-900 dark:text-white">
             Deals Of The Weeks
           </h2>
           {/* Countdown Timer */}
-          <div className="flex gap-4 my-6">
+          <div className="my-6 flex gap-4">
             {/* 4. Use state for timer values */}
             <TimerBox value={timeLeft.days} label="Days" />
             <TimerBox value={timeLeft.hours} label="Hours" />
             <TimerBox value={timeLeft.mins} label="Mins" />
-            {/* 5. This was the broken line - now fixed to show secs */}
             <TimerBox value={timeLeft.secs} label="Secs" />
           </div>
 
-          {/* 6. The "Shop Now" link was moved outside the timer div */}
+          {/* 6. The "Shop Now" link */}
           <Link
             to="/shop"
-            className="inline-block bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition-colors"
+            className="inline-block rounded-lg bg-green-600 px-6 py-3 font-bold text-white transition-colors hover:bg-green-700"
           >
             Shop Now
           </Link>
@@ -82,7 +81,10 @@ export default function DealsOfTheWeek() {
 
         {/* Right Image */}
         <div className="flex-1">
-          
+          {/* Placeholder for your image */}
+          <div className="flex h-80 w-full items-center justify-center rounded-lg bg-gray-200 text-gray-500 dark:bg-gray-700">
+            
+          </div>
         </div>
       </div>
     </section>

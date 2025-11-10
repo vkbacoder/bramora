@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
@@ -8,7 +7,7 @@ export default function UserProfilePage() {
   const navigate = useNavigate();
 
   if (!user) {
-    return <div>Loading user data...</div>;
+    return <div className="p-10 text-center dark:text-white">Loading user data...</div>;
   }
 
   const handleLogout = () => {
@@ -16,78 +15,69 @@ export default function UserProfilePage() {
     navigate('/');
   };
 
-  const getLinkStyle = (path: string): React.CSSProperties => ({
-    display: 'block',
-    padding: '12px 16px',
-    textDecoration: 'none',
-    borderRadius: '8px',
-    fontWeight: 600,
-    background: location.pathname === path ? '#f0fdf4' : 'transparent',
-    color: location.pathname === path ? '#059669' : '#333',
-  });
+  // --- Tailwind Class Definitions ---
 
-  const buttonStyle: React.CSSProperties = {
-    ...getLinkStyle(''),
-    width: '100%',
-    border: 'none',
-    textAlign: 'left',
-    cursor: 'pointer',
-    color: '#333',
+  // Base classes for all nav links/buttons
+  const baseLinkClasses = "block w-full rounded-lg px-4 py-3 font-semibold no-underline transition-colors";
+
+  // Classes for the ACTIVE link
+  const activeLinkClasses = "bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400";
+
+  // Classes for INACTIVE links/buttons
+  const inactiveLinkClasses = "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700";
+
+  // Helper function to get the correct classes
+  const getLinkClasses = (path: string) => {
+    // Check if the current path is exactly this link's path
+    const isActive = location.pathname === path;
+    return `${baseLinkClasses} ${isActive ? activeLinkClasses : inactiveLinkClasses}`;
   };
+
+  // Classes for the logout button
+  const buttonClasses = `${baseLinkClasses} ${inactiveLinkClasses} text-left`;
+
+  // --- End of Class Definitions ---
 
   return (
     <div 
-      className="profile-page-container md:flex-row" 
-      style={{ 
-        padding: '40px 20px', 
-        maxWidth: '1200px', 
-        margin: '0 auto', 
-        display: 'flex', 
-        flexDirection: 'column',
-        gap: '30px' 
-      }}
+      className="profile-page-container mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 md:flex-row"
     >
       
+      {/* Left Sidebar Menu */}
       <aside 
-        className="md:w-[280px]" 
-        style={{ 
-          width: '100%', 
-          flexShrink: 0, 
-          border: '1px solid #eee', 
-          borderRadius: '8px', 
-          padding: '20px',
-          alignSelf: 'flex-start'
-        }}
+        className="w-full flex-shrink-0 self-start rounded-lg border border-gray-200 p-5
+                   dark:border-gray-700 dark:bg-gray-800 md:w-[280px]"
       >
-        <h3 style={{ 
-          fontSize: '18px', 
-          fontWeight: 600, 
-          paddingBottom: '12px', 
-          borderBottom: '1px solid #eee',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis'
-        }}>
+        <h3 
+          className="truncate border-b border-gray-200 pb-3 text-lg font-semibold
+                     text-gray-900 dark:border-gray-700 dark:text-white"
+        >
           {user.email}
         </h3>
         <nav>
-          <ul style={{ listStyle: 'none', padding: 0, margin: '20px 0' }}>
-            <li style={{ marginBottom: '10px' }}>
-              <Link to="/profile" style={getLinkStyle('/profile')}>Profile Details</Link>
+          <ul className="my-5 list-none p-0">
+            <li className="mb-2">
+              <Link to="/profile" className={getLinkClasses('/profile')}>
+                Profile Details
+              </Link>
             </li>
-            <li style={{ marginBottom: '10px' }}>
-              <Link to="/profile/orders" style={getLinkStyle('/profile/orders')}>Order History</Link>
+            <li className="mb-2">
+              <Link to="/profile/orders" className={getLinkClasses('/profile/orders')}>
+                Order History
+              </Link>
             </li>
-            {/* --- 1. ADD NEW LINKS HERE --- */}
-            <li style={{ marginBottom: '10px' }}>
-              <Link to="/profile/addresses" style={getLinkStyle('/profile/addresses')}>Address Book</Link>
+            <li className="mb-2">
+              <Link to="/profile/addresses" className={getLinkClasses('/profile/addresses')}>
+                Address Book
+              </Link>
             </li>
-            <li style={{ marginBottom: '10px' }}>
-              <Link to="/profile/change-password" style={getLinkStyle('/profile/change-password')}>Change Password</Link>
+            <li className="mb-2">
+              <Link to="/profile/change-password" className={getLinkClasses('/profile/change-password')}>
+                Change Password
+              </Link>
             </li>
-            {/* --- END OF NEW LINKS --- */}
             <li>
-              <button onClick={handleLogout} style={buttonStyle}>
+              <button onClick={handleLogout} className={buttonClasses}>
                 Logout
               </button>
             </li>
@@ -95,7 +85,8 @@ export default function UserProfilePage() {
         </nav>
       </aside>
 
-      <main style={{ flexGrow: 1, width: '100%' }}>
+      {/* Right Content Area */}
+      <main className="w-full flex-grow">
         <Outlet />
       </main>
     </div>

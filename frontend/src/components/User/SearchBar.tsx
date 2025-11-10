@@ -15,33 +15,22 @@ export default function SearchBar() {
   };
 
   return (
-    <form onSubmit={handleSearch} style={{ display: 'flex', width: '100%', maxWidth: '600px', margin: '0 auto' }}>
+    <form onSubmit={handleSearch} className="mx-auto flex w-full max-w-lg">
       <input
         type="text"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         placeholder="Search for products..."
-        style={{
-          flexGrow: 1,
-          padding: '12px 16px',
-          fontSize: '16px',
-          border: '1px solid #ccc',
-          borderRadius: '8px 0 0 8px',
-          outline: 'none',
-        }}
+        className="flex-grow rounded-l-lg border border-gray-300 bg-white
+                   p-3 text-base text-gray-900 outline-none
+                   focus:border-green-500 focus:ring-1 focus:ring-green-500
+                   dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
       />
       <button
         type="submit"
-        style={{
-          padding: '0 20px',
-          border: 'none',
-          background: '#059669' /* green-600 */,
-          color: 'white',
-          cursor: 'pointer',
-          borderRadius: '0 8px 8px 0',
-          display: 'flex',
-          alignItems: 'center',
-        }}
+        className="flex cursor-pointer items-center rounded-r-lg border-none
+                   bg-green-600 px-5 text-white transition-colors
+                   hover:bg-green-700"
       >
         <Icon icon="mdi:search" fontSize={24} />
       </button>

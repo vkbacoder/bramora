@@ -6,68 +6,44 @@ export default function OrderSuccessPage() {
   const orderId = "BMS-12345XYZ";
 
   return (
-    <div className="order-success-page" style={{ 
-      padding: '60px 20px', 
-      maxWidth: '800px', 
-      margin: '40px auto', 
-      textAlign: 'center',
-      background: '#f9f9f9',
-      borderRadius: '12px',
-      border: '1px solid #eee'
-    }}>
+    <div className="order-success-page mx-auto my-10 max-w-3xl rounded-lg border border-gray-200
+                   bg-gray-50 p-8 text-center sm:p-12 dark:border-gray-700 dark:bg-gray-800">
       
       <Icon 
         icon="mdi:check-decagram" 
-        style={{ fontSize: '80px', color: '#059669' /* green-600 */, marginBottom: '20px' }} 
+        className="mb-5 text-7xl text-green-600 dark:text-green-500"
       />
       
-      <h1 style={{ fontSize: '32px', fontWeight: 700, marginBottom: '16px' }}>
+      <h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">
         Thank You For Your Order!
       </h1>
       
-      <p style={{ fontSize: '18px', color: '#555', lineHeight: 1.6, marginBottom: '30px' }}>
+      <p className="mb-8 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
         Your order has been placed successfully. A confirmation email has been sent to you.
       </p>
       
-      <div style={{ 
-        background: 'white', 
-        padding: '20px', 
-        borderRadius: '8px', 
-        border: '1px dashed #ccc', 
-        display: 'inline-block',
-        marginBottom: '40px'
-      }}>
-        <span style={{ fontSize: '16px', color: '#333' }}>Your Order ID is:</span>
-        <br />
-        <strong style={{ fontSize: '20px', color: '#000', marginTop: '8px', display: 'block' }}>
+      <div className="mb-10 inline-block rounded-lg border border-dashed border-gray-400 bg-white 
+                      p-5 dark:border-gray-600 dark:bg-gray-700">
+        <span className="text-base text-gray-700 dark:text-gray-300">Your Order ID is:</span>
+        <strong className="mt-2 block text-xl font-bold text-gray-900 dark:text-white">
           {orderId}
         </strong>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '20px' }}>
+      <div className="flex flex-col justify-center gap-4 sm:flex-row">
         <Link 
           to="/shop" 
-          style={{ 
-            padding: '12px 24px', 
-            background: '#eee', 
-            color: '#333', 
-            textDecoration: 'none', 
-            fontWeight: 600, 
-            borderRadius: '8px' 
-          }}
+          className="rounded-lg bg-gray-200 px-6 py-3 font-semibold text-gray-800
+                     no-underline transition-colors hover:bg-gray-300
+                     dark:bg-gray-600 dark:text-white dark:hover:bg-gray-500"
         >
           Continue Shopping
         </Link>
         <Link 
           to="/profile/orders" 
-          style={{ 
-            padding: '12px 24px', 
-            background: '#059669', 
-            color: 'white', 
-            textDecoration: 'none', 
-            fontWeight: 600, 
-            borderRadius: '8px' 
-          }}
+          className="rounded-lg bg-green-600 px-6 py-3 font-semibold text-white
+                     no-underline transition-colors hover:bg-green-700
+                     dark:bg-green-700 dark:hover:bg-green-800"
         >
           View Order History
         </Link>

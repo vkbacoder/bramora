@@ -24,113 +24,91 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     navigate(path);
   };
 
-  // Styles
-  const menuStyle: React.CSSProperties = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '280px',
-    height: '100%',
-    background: 'white',
-    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-    zIndex: 1001,
-    transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
-    transition: 'transform 0.3s ease-out',
-    padding: '20px',
-    display: 'flex',
-    flexDirection: 'column',
-  };
+  // --- Tailwind Classes ---
 
-  const backdropStyle: React.CSSProperties = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    background: 'rgba(0, 0, 0, 0.5)',
-    zIndex: 1000,
-    opacity: isOpen ? 1 : 0,
-    visibility: isOpen ? 'visible' : 'hidden',
-    transition: 'opacity 0.3s ease-out',
-  };
+  // Main menu container
+  const menuClasses = `
+    fixed top-0 left-0 z-[1001] flex h-full w-[280px] flex-col
+    bg-white p-5 shadow-lg transition-transform duration-300 ease-out
+    dark:bg-gray-800 dark:text-gray-200
+    ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+  `;
 
-  const linkStyle: React.CSSProperties = {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '12px 0',
-    fontSize: '18px',
-    fontWeight: 500,
-    color: '#333',
-    textDecoration: 'none',
-    borderBottom: '1px solid #f0f0f0',
-    width: '100%',
-    background: 'none',
-    border: 'none',
-    textAlign: 'left',
-    cursor: 'pointer',
-  };
+  // Backdrop
+  const backdropClasses = `
+    fixed top-0 left-0 z-[1000] h-full w-full
+    bg-black bg-opacity-50 transition-opacity duration-300 ease-out
+    ${isOpen ? 'visible opacity-100' : 'invisible opacity-0'}
+  `;
+
+  // Style for all menu links
+  const linkClasses = `
+    flex w-full cursor-pointer items-center justify-between
+    border-b border-gray-100 bg-none p-4 text-left text-lg
+    font-medium text-gray-700 dark:border-gray-700 dark:text-gray-200
+    dark:hover:bg-gray-700
+  `;
 
   return (
     <>
       {/* Backdrop */}
-      <div style={backdropStyle} onClick={onClose} />
+      <div className={backdropClasses} onClick={onClose} />
       
       {/* Menu Drawer */}
-      <div style={menuStyle}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h2 style={{ fontWeight: 700, fontSize: '22px' }}>Brahmos</h2>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+      <div className={menuClasses}>
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Brahmos</h2>
+          <button onClick={onClose} className="text-gray-600 dark:text-gray-300">
             <Icon icon="mdi:close" fontSize={28} />
           </button>
         </div>
 
         {/* Navigation Links */}
-        <nav style={{ flexGrow: 1 }}>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+        <nav className="flex-grow">
+          <ul className="list-none p-0">
             <li>
-              <button onClick={() => handleLinkClick('/')} style={linkStyle}>
+              <button onClick={() => handleLinkClick('/')} className={linkClasses}>
                 <span>Home</span>
               </button>
             </li>
             <li>
-              <button onClick={() => handleLinkClick('/shop')} style={linkStyle}>
+              <button onClick={() => handleLinkClick('/shop')} className={linkClasses}>
                 <span>Shop</span>
               </button>
             </li>
             <li>
-              <button onClick={() => handleLinkClick('/about')} style={linkStyle}>
+              <button onClick={() => handleLinkClick('/about')} className={linkClasses}>
                 <span>About</span>
               </button>
             </li>
             <li>
-              <button onClick={() => handleLinkClick('/cart')} style={linkStyle}>
+              <button onClick={() => handleLinkClick('/cart')} className={linkClasses}>
                 <span>Cart</span>
-                <span style={{ fontWeight: 600, color: '#059669' }}>({cartCount})</span>
+                <span className="font-semibold text-green-600">({cartCount})</span>
               </button>
             </li>
             <li>
-              <button onClick={() => handleLinkClick('/wishlist')} style={linkStyle}>
+              <button onClick={() => handleLinkClick('/wishlist')} className={linkClasses}>
                 <span>Wishlist</span>
-                <span style={{ fontWeight: 600, color: '#555' }}>(0)</span>
+                <span className="font-semibold text-gray-500 dark:text-gray-400">(0)</span>
               </button>
             </li>
           </ul>
         </nav>
 
         {/* Auth Links (pushed to bottom) */}
-        <div style={{ marginTop: '30px' }}>
+        <div className="mt-6">
           {user ? (
             <>
-              <button onClick={() => handleLinkClick('/profile')} style={linkStyle}>
+              <button onClick={() => handleLinkClick('/profile')} className={linkClasses}>
                 <span>Profile</span>
               </button>
-              <button onClick={handleLogout} style={linkStyle}>
+              <button onClick={handleLogout} className={linkClasses}>
                 <span>Logout</span>
               </button>
             </>
           ) : (
-            <button onClick={() => handleLinkClick('/signin')} style={linkStyle}>
+            <button onClick={() => handleLinkClick('/signin')} className={linkClasses}>
               <span>Sign In / Register</span>
             </button>
           )}

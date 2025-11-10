@@ -4,23 +4,23 @@ export default function ProfileDetails() {
   const { user } = useAuth();
 
   if (!user) {
-    return <div>Loading...</div>;
+    return <div className="dark:text-white">Loading...</div>;
   }
 
   return (
     <div className="profile-details">
-      <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '20px' }}>
+      <h2 className="mb-5 text-2xl font-bold text-gray-900 dark:text-white">
         Profile Details
       </h2>
-      <div style={{ background: '#f9f9f9', padding: '20px', borderRadius: '8px' }}>
-        <p style={{ fontSize: '18px' }}>
-          <strong>Email:</strong> {user.email}
+      <div className="space-y-3 rounded-lg bg-gray-50 p-5 shadow-sm dark:bg-gray-800">
+        <p className="text-lg text-gray-800 dark:text-white">
+          <strong className="font-medium text-gray-600 dark:text-gray-400">Email:</strong> {user.email}
         </p>
-        <p style={{ fontSize: '18px', marginTop: '10px' }}>
-          <strong>User ID:</strong> {user.id}
+        <p className="text-lg text-gray-800 dark:text-white">
+          <strong className="font-medium text-gray-600 dark:text-gray-400">User ID:</strong> {user.id}
         </p>
-        <p style={{ fontSize: '18px', marginTop: '10px' }}>
-          <strong>Role:</strong> {user.is_admin ? 'Admin' : 'Customer'}
+        <p className="text-lg text-gray-800 dark:text-white">
+          <strong className="font-medium text-gray-600 dark:text-gray-400">Role:</strong> {user.is_admin ? 'Admin' : 'Customer'}
         </p>
       </div>
       {/* You can add "Change Password" or "Edit Details" forms here later */}

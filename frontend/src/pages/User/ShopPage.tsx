@@ -17,32 +17,52 @@ export default function ProductListPage() {
   return (
     <div className="product-list-page">
       {/* 1. Page Header & Search */}
-      <div style={{ padding: '40px 20px', background: '#f9f9f9', textAlign: 'center' }}>
-        <h1 style={{ fontSize: '36px', fontWeight: 700, marginBottom: '20px' }}>Shop</h1>
+      <div className="bg-gray-50 px-5 py-10 text-center dark:bg-gray-800">
+        <h1 className="mb-5 text-4xl font-bold text-gray-900 dark:text-white">Shop</h1>
         <SearchBar />
       </div>
 
-      <div className="container" style={{ display: 'flex', padding: '40px 20px', gap: '30px' }}>
-        {/* 2. Filter Sidebar */}
-        <aside style={{ width: '280px', flexShrink: 0 }}>
-          <h3 style={{ fontSize: '20px', fontWeight: 600, borderBottom: '1px solid #eee', paddingBottom: '12px' }}>Categories</h3>
-          <ul style={{ listStyle: 'none', padding: '12px 0' }}>
-            <li style={{ padding: '8px 0' }}><a href="#">Vegetables</a></li>
-            <li style={{ padding: '8px 0' }}><a href="#">Fruits</a></li>
-            <li style={{ padding: '8px 0' }}><a href="#">Meat</a></li>
-            <li style={{ padding: '8px 0' }}><a href="#">Nuts</a></li>
+      <div className="container mx-auto flex gap-8 px-5 py-10">
+        {/* 2. Filter Sidebar (Hidden on mobile) */}
+        <aside className="hidden w-72 flex-shrink-0 md:block">
+          <h3 className="border-b border-gray-200 pb-3 text-xl font-semibold text-gray-900 dark:border-gray-700 dark:text-white">
+            Categories
+          </h3>
+          <ul className="list-none space-y-2 py-4">
+            <li>
+              <a href="#" className="block py-1 text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                Vegetables
+              </a>
+            </li>
+            <li>
+              <a href="#" className="block py-1 text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                Fruits
+              </a>
+            </li>
+            <li>
+              <a href="#" className="block py-1 text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                Meat
+              </a>
+            </li>
+            <li>
+              <a href="#" className="block py-1 text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                Nuts
+              </a>
+            </li>
           </ul>
 
-          <h3 style={{ fontSize: '20px', fontWeight: 600, borderBottom: '1px solid #eee', paddingBottom: '12px', marginTop: '20px' }}>Filter by Price</h3>
-          <div style={{ padding: '12px 0' }}>
-            <input type="range" min="0" max="100" style={{ width: '100%' }} />
-            <p>Price: $0 - $100</p>
+          <h3 className="mt-5 border-b border-gray-200 pb-3 text-xl font-semibold text-gray-900 dark:border-gray-700 dark:text-white">
+            Filter by Price
+          </h3>
+          <div className="py-4">
+            <input type="range" min="0" max="100" className="w-full" />
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">Price: $0 - $100</p>
           </div>
         </aside>
 
         {/* 3. Product Grid */}
-        <main style={{ flexGrow: 1 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '24px' }}>
+        <main className="flex-grow">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {dummyProducts.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}

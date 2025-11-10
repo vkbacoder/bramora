@@ -27,31 +27,26 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="product-card" style={{
-      border: '1px solid #eee',
-      borderRadius: '8px',
-      background: 'white',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
-      overflow: 'hidden',
-      transition: 'box-shadow 0.3s ease',
-    }}>
-      <Link to={`/product/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+    <div className="product-card flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm
+                   transition-shadow duration-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+      
+      <Link to={`/product/${product.id}`} className="no-underline">
         <img 
           src={product.imageUrl} 
           alt={product.name} 
-          style={{ width: '100%', height: '200px', objectFit: 'cover' }}
+          className="h-48 w-full object-cover" // 200px is h-50, 192px is h-48. h-48 is standard.
         />
-        <div style={{ padding: '16px' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '8px' }}>
+        <div className="p-4">
+          <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
             {product.name}
           </h3>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '18px', fontWeight: 700, color: '#059669' }}>
+          <div className="flex items-center justify-between">
+            <span className="text-lg font-bold text-green-600 dark:text-green-400">
               ${product.price.toFixed(2)}
             </span>
             {product.rating && (
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <Icon icon="mdi:star" style={{ color: '#f59e0b' }} />
+              <span className="flex items-center gap-1 text-gray-700 dark:text-gray-300">
+                <Icon icon="mdi:star" className="text-amber-500" />
                 {product.rating.toFixed(1)}
               </span>
             )}
@@ -60,18 +55,13 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
       
       {/* 4. Attach the handleAddToCart function to the button */}
+      {/* This button is pushed to the bottom of the card using mt-auto */}
       <button 
         onClick={handleAddToCart}
-        style={{
-          width: '100%',
-          padding: '12px',
-          background: '#d1fae5', /* green-100 */
-          color: '#065f46', /* green-800 */
-          border: 'none',
-          cursor: 'pointer',
-          fontWeight: 600,
-          fontSize: '14px',
-        }}
+        className="mt-auto w-full cursor-pointer border-none bg-green-100 p-3
+                   text-sm font-semibold text-green-800 transition-colors
+                   hover:bg-green-200 dark:bg-green-800 dark:text-green-100
+                   dark:hover:bg-green-700"
       >
         Add to Cart
       </button>

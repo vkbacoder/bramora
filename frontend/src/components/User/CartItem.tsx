@@ -1,58 +1,79 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { Product } from './ProductCard'; // Assuming you exported this type
+import { Product } from './ProductCard';
+import { useCart } from '../../context/CartContext'; // 1. Import useCart
 
-// We'll add the cart-specific data like quantity
+// Update props to include cart functions
 interface CartItemProps {
   item: Product & { quantity: number };
-  // We will add functions later like onUpdateQuantity, onRemove
 }
 
 export default function CartItem({ item }: CartItemProps) {
+  const { updateQuantity, removeFromCart } = useCart(); // 2. Get cart functions
   const subtotal = item.price * item.quantity;
 
+  // 3. Create handlers for cart actions
+  const handleIncrease = () => {
+    updateQuantity(item.id, item.quantity + 1);
+  };
+
+  const handleDecrease = () => {
+    updateQuantity(item.id, item.quantity - 1); // The context handles < 1
+  };
+
+  const handleRemove = () => {
+    removeFromCart(item.id);
+  };
+
   return (
-    <div style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: '16px',
-      padding: '16px 0',
-      borderBottom: '1px solid #eee'
-    }}>
+    <div className="flex items-center gap-4 border-b border-gray-200 py-4 dark:border-gray-700">
       {/* Product Image & Name */}
       <img 
         src={item.imageUrl || '/images/products/1.png'} 
         alt={item.name} 
-        style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px' }} 
+        className="h-20 w-20 rounded-lg object-cover"
       />
-      <div style={{ flexGrow: 1 }}>
-        <Link to={`/product/${item.id}`} style={{ textDecoration: 'none' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#333' }}>
+      <div className="flex-grow">
+        <Link to={`/product/${item.id}`} className="no-underline">
+          <h3 className="text-lg font-semibold text-gray-800 hover:text-green-600 dark:text-white dark:hover:text-green-400">
             {item.name}
           </h3>
         </Link>
-        <span style={{ fontSize: '14px', color: '#777' }}>
+        <span className="text-sm text-gray-500 dark:text-gray-400">
           Price: ${item.price.toFixed(2)}
         </span>
       </div>
 
       {/* Quantity Controls */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', border: '1px solid #ccc', borderRadius: '8px' }}>
-        <button style={{ background: 'none', border: 'none', padding: '8px 12px', cursor: 'pointer', fontSize: '18px' }}>-</button>
-        <span style={{ padding: '8px', fontWeight: 600, minWidth: '30px', textAlign: 'center' }}>
+      <div className="flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600">
+        <button 
+          onClick={handleDecrease}
+          className="cursor-pointer p-2 text-lg text-gray-700 dark:text-gray-200"
+        >
+          -
+        </button>
+        <span className="min-w-[30px] text-center font-semibold text-gray-900 dark:text-white">
           {item.quantity}
         </span>
-        <button style={{ background: 'none', border: 'none', padding: '8px 12px', cursor: 'pointer', fontSize: '18px' }}>+</button>
+        <button 
+          onClick={handleIncrease}
+          className="cursor-pointer p-2 text-lg text-gray-700 dark:text-gray-200"
+        >
+          +
+        </button>
       </div>
 
       {/* Subtotal */}
-      <div style={{ width: '100px', textAlign: 'right', fontWeight: 700, fontSize: '18px' }}>
+      <div className="w-24 text-right text-lg font-bold text-gray-900 dark:text-white">
         ${subtotal.toFixed(2)}
       </div>
 
       {/* Remove Button */}
-      <button style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '8px' }}>
-        <Icon icon="mdi:delete" fontSize={24} style={{ color: '#ef4444' /* red-500 */ }} />
+      <button 
+        onClick={handleRemove}
+        className="cursor-pointer p-2 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500"
+      >
+        <Icon icon="mdi:delete" fontSize={24} />
       </button>
     </div>
   );

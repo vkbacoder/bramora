@@ -1,17 +1,15 @@
-import { Link } from 'react-router-dom';
-// You'll need an icon for the stars
-// import { StarIcon } from '../../icons';
+import ProductCard, { Product } from './ProductCard'; // 1. Import ProductCard
 
-// Dummy data for products
-const products = [
-  { id: 1, name: 'Seasoned Carrot', price: '$10.00', img: 'product1.png', rating: 5 },
-  { id: 2, name: 'Lemon/Lime Slices', price: '$8.00', img: 'product2.png', rating: 4 },
-  { id: 3, name: 'Seasoned Mint', price: '$12.00', img: 'product3.png', rating: 5 },
-  { id: 4, name: 'Broccoli', price: '$9.00', img: 'product4.png', rating: 5 },
-  { id: 5, name: 'Seasoned Banal', price: '$11.00', img: 'product5.png', rating: 4 },
-  { id: 6, name: 'Seasoned Carrot', price: '$10.00', img: 'product6.png', rating: 5 },
-  { id: 7, name: 'Lemon Meline', price: '$7.00', img: 'product7.png', rating: 3 },
-  { id: 8, name: 'Seasoned Tomatoes', price: '$13.00', img: 'product8.png', rating: 5 },
+// 2. Updated dummy data to match the Product interface
+const dummyProducts: Product[] = [
+  { id: 1, name: 'Seasoned Carrot', price: 10.00, imageUrl: '/images/products/1.png', rating: 5 },
+  { id: 2, name: 'Lemon/Lime Slices', price: 8.00, imageUrl: '/images/products/2.png', rating: 4 },
+  { id: 3, name: 'Seasoned Mint', price: 12.00, imageUrl: '/images/products/3.png', rating: 5 },
+  { id: 4, name: 'Broccoli', price: 9.00, imageUrl: '/images/products/4.png', rating: 5 },
+  { id: 5, name: 'Organic Oranges', price: 11.00, imageUrl: '/images/products/5.png', rating: 4 },
+  { id: 6, name: 'Avocado', price: 10.00, imageUrl: '/images/products/6.png', rating: 5 },
+  { id: 7, name: 'Fresh Lemon', price: 7.00, imageUrl: '/images/products/7.png', rating: 3 },
+  { id: 8, name: 'Red Tomatoes', price: 13.00, imageUrl: '/images/products/8.png', rating: 5 },
 ];
 
 export default function ProductGrid() {
@@ -20,45 +18,31 @@ export default function ProductGrid() {
       <div className="container mx-auto px-4">
         
         {/* Header and Filters */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900">Our Popular Products</h2>
-          <div className="flex justify-center gap-6 mt-6">
-            <button className="font-medium text-green-600 border-b-2 border-green-600">
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Our Popular Products</h2>
+          <div className="mt-6 flex justify-center gap-6">
+            <button className="border-b-2 border-green-600 font-medium text-green-600 dark:border-green-400 dark:text-green-400">
               All
             </button>
-            <button className="font-medium text-gray-500 hover:text-green-600">
+            <button className="font-medium text-gray-500 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400">
               Vegetables
             </button>
-            <button className="font-medium text-gray-500 hover:text-green-600">
+            <button className="font-medium text-gray-500 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400">
               Fruits
             </button>
-            <button className="font-medium text-gray-500 hover:text-green-600">
+            <button className="font-medium text-gray-500 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400">
               Nuts
             </button>
-            <button className="font-medium text-gray-500 hover:text-green-600">
+            <button className="font-medium text-gray-500 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400">
               Meat
             </button>
           </div>
         </div>
 
-        {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {products.map((product) => (
-            <div 
-              key={product.id} 
-              className="product-card border border-gray-200 rounded-lg shadow-sm text-center p-4 transition-shadow hover:shadow-md"
-            >
-              <Link to={`/product/${product.id}`}>
-                              </Link>
-              <div className="flex justify-center text-yellow-500 my-2">
-                {/* Add star rating logic here */}
-                <span>⭐⭐⭐⭐⭐</span>
-              </div>
-              <h3 className="font-semibold text-lg text-gray-800">
-                <Link to={`/product/${product.id}`}>{product.name}</Link>
-              </h3>
-              <p className="text-gray-900 font-bold mt-1">{product.price}</p>
-            </div>
+        {/* 3. Product Grid - now uses ProductCard */}
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {dummyProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
 

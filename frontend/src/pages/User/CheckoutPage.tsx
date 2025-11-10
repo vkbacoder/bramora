@@ -1,20 +1,17 @@
-import {  useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useCart } from '../../context/CartContext'; // 1. Import useCart
 
-// Simple Input component (you can replace with your template's Input)
+// Simple Input component using Tailwind
 const CheckoutInput = ({ label, id, ...props }: any) => (
-  <div style={{ marginBottom: '16px' }}>
-    <label htmlFor={id} style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>
+  <div className="mb-4">
+    <label htmlFor={id} className="mb-1.5 block font-medium text-gray-700 dark:text-gray-300">
       {label}
     </label>
     <input
       id={id}
-      style={{
-        width: '100%',
-        padding: '12px 14px',
-        border: '1px solid #ccc',
-        borderRadius: '8px',
-        fontSize: '16px',
-      }}
+      className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 shadow-sm
+                 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500
+                 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
       {...props}
     />
   </div>
@@ -22,47 +19,35 @@ const CheckoutInput = ({ label, id, ...props }: any) => (
 
 // Order Summary Component
 const OrderSummary = () => {
-  // In a real app, you'd get these values from CartContext
-  const subtotal = 22.00;
-  const tax = 1.10;
-  const shipping = 5.00;
-  const total = subtotal + tax + shipping;
+  // 2. Get live data from CartContext
+  const { totalPrice } = useCart();
+
+  const tax = totalPrice * 0.05; // 5% tax
+  const shipping = totalPrice > 0 ? 5.00 : 0; // 5.00 shipping if cart not empty
+  const total = totalPrice + tax + shipping;
 
   return (
-    <aside style={{ 
-      width: '100%', 
-      background: '#f9f9f9', 
-      border: '1px solid #eee', 
-      borderRadius: '8px', 
-      padding: '24px',
-      alignSelf: 'flex-start',
-      position: 'sticky', 
-      top: '100px' 
-    }}>
-      <h2 style={{ fontSize: '22px', fontWeight: 600, borderBottom: '1px solid #ddd', paddingBottom: '12px' }}>
+    <aside className="sticky top-24 w-full self-start rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800">
+      <h2 className="border-b border-gray-300 pb-3 text-xl font-semibold text-gray-900 dark:border-gray-600 dark:text-white">
         Order Summary
       </h2>
-      <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between', fontSize: '16px' }}>
-        <span>Subtotal</span>
-        <span style={{ fontWeight: 500 }}>${subtotal.toFixed(2)}</span>
+      
+      <div className="mt-5 space-y-3 text-base text-gray-700 dark:text-gray-300">
+        <div className="flex justify-between">
+          <span>Subtotal</span>
+          <span className="font-medium text-gray-900 dark:text-white">${totalPrice.toFixed(2)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Shipping</span>
+          <span className="font-medium text-gray-900 dark:text-white">${shipping.toFixed(2)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Tax (5%)</span>
+          <span className="font-medium text-gray-900 dark:text-white">${tax.toFixed(2)}</span>
+        </div>
       </div>
-      <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', fontSize: '16px' }}>
-        <span>Tax (5%)</span>
-        <span style={{ fontWeight: 500 }}>${tax.toFixed(2)}</span>
-      </div>
-      <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', fontSize: '16px' }}>
-        <span>Shipping</span>
-        <span style={{ fontWeight: 500 }}>${shipping.toFixed(2)}</span>
-      </div>
-      <div style={{ 
-        marginTop: '20px', 
-        paddingTop: '20px', 
-        borderTop: '1px solid #ddd', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        fontSize: '20px', 
-        fontWeight: 700 
-      }}>
+
+      <div className="mt-5 flex justify-between border-t border-gray-300 pt-5 text-lg font-bold text-gray-900 dark:border-gray-600 dark:text-white">
         <span>Total</span>
         <span>${total.toFixed(2)}</span>
       </div>
@@ -81,69 +66,42 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="checkout-page" style={{ padding: '40px 20px', maxWidth: '1200px', margin: '0 auto' }}>
-      <h1 style={{ fontSize: '32px', fontWeight: 700, marginBottom: '30px' }}>Checkout</h1>
+    <div className="checkout-page mx-auto max-w-6xl px-5 py-10">
+      <h1 className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">Checkout</h1>
       
       <form onSubmit={handleSubmit}>
-        <div 
-          // 1. ADDED responsive class here
-          className="md:flex-row" 
-          style={{ 
-            display: 'flex', 
-            flexDirection: 'column', // Mobile-first
-            // md: { flexDirection: 'row' }, // <-- REMOVED
-            gap: '40px' 
-          }}
-        >
+        <div className="flex flex-col gap-10 md:flex-row">
+          
           {/* 1. Shipping Details Form */}
-          <main style={{ flexGrow: 1 }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 600, marginBottom: '20px' }}>Shipping Address</h2>
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <CheckoutInput id="firstName" label="First Name" placeholder="John" style={{ flex: 1 }} />
-              <CheckoutInput id="lastName" label="Last Name" placeholder="Doe" style={{ flex: 1 }} />
+          <main className="flex-grow text-gray-900 dark:text-white">
+            <h2 className="mb-5 text-2xl font-semibold">Shipping Address</h2>
+            <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+              <CheckoutInput id="firstName" label="First Name" placeholder="John" />
+              <CheckoutInput id="lastName" label="Last Name" placeholder="Doe" />
             </div>
             <CheckoutInput id="address" label="Address" placeholder="123 Main St" />
             <CheckoutInput id="city" label="City" placeholder="Anytown" />
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <CheckoutInput id="state" label="State" placeholder="CA" style={{ flex: 1 }} />
-              <CheckoutInput id="zip" label="ZIP Code" placeholder="12345" style={{ flex: 1 }} />
+            <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+              <CheckoutInput id="state" label="State" placeholder="CA" />
+              <CheckoutInput id="zip" label="ZIP Code" placeholder="12345" />
             </div>
             <CheckoutInput id="phone" label="Phone Number" placeholder="+1 234-567-890" />
 
             {/* Payment Section (Simplified) */}
-            <h2 style={{ fontSize: '24px', fontWeight: 600, margin: '30px 0 20px 0' }}>Payment Details</h2>
+            <h2 className="mb-5 mt-8 text-2xl font-semibold">Payment Details</h2>
             <CheckoutInput id="card" label="Card Number" placeholder="**** **** **** ****" />
-            <div style={{ display: 'flex', gap: '16px' }}>
-              <CheckoutInput id="expiry" label="MM/YY" placeholder="MM/YY" style={{ flex: 1 }} />
-              <CheckoutInput id="cvc" label="CVC" placeholder="123" style={{ flex: 1 }} />
+            <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+              <CheckoutInput id="expiry" label="MM/YY" placeholder="MM/YY" />
+              <CheckoutInput id="cvc" label="CVC" placeholder="123" />
             </div>
           </main>
 
           {/* 2. Order Summary Column */}
-          <div 
-            // 2. ADDED responsive class here
-            className="md:w-[400px]"
-            style={{ 
-              width: '100%', // Mobile-first
-              // md: { width: '400px' }, // <-- REMOVED
-              flexShrink: 0 
-            }}
-          >
+          <div className="w-full flex-shrink-0 md:w-[400px]">
             <OrderSummary />
             <button 
               type="submit"
-              style={{
-                width: '100%',
-                padding: '16px',
-                marginTop: '20px',
-                background: '#059669',
-                color: 'white',
-                border: 'none',
-                borderRadius: '8px',
-                fontSize: '18px',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
+              className="mt-5 w-full cursor-pointer rounded-lg bg-green-600 py-4 px-4 text-lg font-semibold text-white transition-colors hover:bg-green-700"
             >
               Place Order
             </button>

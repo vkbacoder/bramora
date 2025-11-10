@@ -1,22 +1,17 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-// Simple Input component (you can replace with your template's Input)
+// Simple Input component using Tailwind
 const FormInput = ({ label, id, ...props }: any) => (
-  <div style={{ marginBottom: '20px' }}>
-    <label htmlFor={id} style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>
+  <div className="mb-5">
+    <label htmlFor={id} className="mb-1.5 block font-medium text-gray-700 dark:text-gray-300">
       {label}
     </label>
     <input
       id={id}
       type="password"
-      style={{
-        width: '100%',
-        padding: '12px 14px',
-        border: '1px solid #ccc',
-        borderRadius: '8px',
-        fontSize: '16px',
-        maxWidth: '400px'
-      }}
+      className="w-full max-w-md rounded-lg border border-gray-300 bg-white p-3 text-gray-900 shadow-sm
+                 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500
+                 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400"
       {...props}
     />
   </div>
@@ -40,10 +35,13 @@ export default function ChangePassword() {
 
   return (
     <div className="change-password">
-      <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '20px' }}>
+      <h2 className="mb-5 text-2xl font-bold text-gray-900 dark:text-white">
         Change Password
       </h2>
-      <form onSubmit={handleSubmit} style={{ background: '#f9f9f9', padding: '24px', borderRadius: '8px' }}>
+      <form 
+        onSubmit={handleSubmit} 
+        className="rounded-lg bg-gray-50 p-6 shadow-sm dark:bg-gray-800"
+      >
         <FormInput 
           id="oldPassword" 
           label="Old Password" 
@@ -64,16 +62,8 @@ export default function ChangePassword() {
         />
         <button 
           type="submit"
-          style={{
-            padding: '12px 24px',
-            background: '#059669',
-            color: 'white',
-            border: 'none',
-            borderRadius: '8px',
-            fontSize: '16px',
-            fontWeight: 600,
-            cursor: 'pointer'
-          }}
+          className="cursor-pointer rounded-lg bg-green-600 px-6 py-3 text-base
+                     font-semibold text-white transition-colors hover:bg-green-700"
         >
           Update Password
         </button>

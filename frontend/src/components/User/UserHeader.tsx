@@ -5,20 +5,15 @@ import { useCart } from '../../context/CartContext';
 import { Icon } from '@iconify/react';
 import MobileMenu from './MobileMenu';
 import UserThemeToggle from './UserThemeToggle';
-import SearchModal from './SearchModal'; // 1. Import SearchModal
+import SearchModal from './SearchModal';
 
 export default function UserHeader() {
   const { user, logout } = useAuth();
   const { cartCount } = useCart(); 
   
-  // State for desktop profile dropdown
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  
-  // State for the mobile menu drawer
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // 2. Add state for the search modal
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // Effect to close desktop dropdown
@@ -32,64 +27,54 @@ export default function UserHeader() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [dropdownRef]);
 
-  // Reusable style for desktop dropdown items
-  const dropdownButtonStyle: React.CSSProperties = {
-    background: 'none',
-    border: 'none',
-    cursor: 'pointer',
-    padding: '8px 12px',
-    font: 'inherit',
-    textAlign: 'left',
-    width: '100%',
-    display: 'block',
-    textDecoration: 'none',
-    color: '#333'
-  };
+  // Reusable classes for desktop dropdown items
+  const dropdownItemClasses = "block w-full text-left px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700";
 
   return (
     <>
-      <header className="user-header" style={{ 
-        padding: '16px', 
-        borderBottom: '1px solid #eee', 
-        position: 'sticky', 
-        top: 0, 
-        background: 'white', 
-        zIndex: 900 
-      }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <header className="user-header sticky top-0 z-50 border-b border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+        <div className="container mx-auto flex items-center justify-between">
           
           {/* Hamburger Icon (Mobile Only) */}
           <button 
-            className="lg:hidden"
+            className="text-gray-800 dark:text-gray-200 lg:hidden"
             onClick={() => setIsMobileMenuOpen(true)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
           >
             <Icon icon="mdi:menu" fontSize={28} />
           </button>
 
           {/* Logo */}
-          <Link to="/">
-            <h1 style={{ fontWeight: 800, fontSize: '24px' }}>Brahmos</h1>
+          <Link to="/" className="text-2xl font-extrabold text-gray-900 dark:text-white">
+            Brahmos
           </Link>
 
           {/* Desktop Navigation (Desktop Only) */}
-          <nav className="hidden lg:flex"
-            style={{ flexGrow: 1, justifyContent: 'center' }}
-          >
-            <ul style={{ display: 'flex', gap: '24px', listStyle: 'none' }}>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/shop">Shop</Link></li>
-              <li><Link to="/about">About</Link></li>
+          <nav className="hidden flex-1 justify-center lg:flex">
+            <ul className="flex gap-6">
+              <li>
+                <Link to="/" className="font-medium text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/shop" className="font-medium text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                  Shop
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="font-medium text-gray-600 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400">
+                  About
+                </Link>
+              </li>
             </ul>
           </nav>
 
           {/* Icons (Right Side) */}
-          <div className="header-icons" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+          <div className="header-icons flex items-center gap-3 sm:gap-5 text-gray-700 dark:text-gray-200">
             
-            {/* 3. Wire up the Search Icon */}
             <button 
-              style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex' }}
-              onClick={() => setIsSearchOpen(true)} // This line is now active!
+              className="flex"
+              onClick={() => setIsSearchOpen(true)}
               aria-label="Search"
             >
               <Icon icon="mdi:search" fontSize={24} />
@@ -97,45 +82,48 @@ export default function UserHeader() {
             
             <UserThemeToggle />
             
-            <Link to="/wishlist" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
+            <Link to="/wishlist" className="flex items-center gap-1 no-underline">
               <Icon icon="mdi:heart-outline" fontSize={24} />
-              <span className="hidden sm:block" style={{ fontWeight: 600 }}>(0)</span>
+              <span className="hidden font-semibold sm:block">(0)</span>
             </Link>
 
-            <Link to="/cart" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'inherit', gap: '4px' }}>
+            <Link to="/cart" className="flex items-center gap-1 no-underline">
               <Icon icon="mdi:cart-outline" fontSize={24} />
-              <span className="hidden sm:block" style={{ fontWeight: 600 }}>({cartCount})</span>
+              <span className="hidden font-semibold sm:block">({cartCount})</span>
             </Link>
             
             {/* Desktop-Only Auth Links (Profile Dropdown / Sign In) */}
-            <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '20px' }}>
+            <div className="hidden items-center gap-5 lg:flex">
               {user ? (
-                // ... (Profile Dropdown JSX) ...
-                <div className="profile-dropdown" style={{ position: 'relative' }} ref={dropdownRef}>
+                // If logged in, show profile dropdown
+                <div className="profile-dropdown relative" ref={dropdownRef}>
                   <button 
                     onClick={() => setIsProfileOpen(!isProfileOpen)} 
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex' }}
+                    className="flex"
                   >
                     <Icon icon="mdi:account-circle" fontSize={28} />
                   </button>
 
+                  {/* Dropdown Menu */}
                   {isProfileOpen && (
                     <div 
-                      className="dropdown-menu" 
-                      style={{
-                        position: 'absolute', right: 0, top: '45px', background: 'white',
-                        border: '1px solid #eee', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                        minWidth: '160px', zIndex: 10, overflow: 'hidden'
-                      }}
+                      className="dropdown-menu absolute right-0 top-11 z-10 w-40 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
-                      <ul style={{ listStyle: 'none', padding: '8px', margin: 0 }}>
+                      <ul className="p-2">
                         <li>
-                          <Link to="/profile" onClick={() => setIsProfileOpen(false)} style={dropdownButtonStyle}>
+                          <Link 
+                            to="/profile" 
+                            onClick={() => setIsProfileOpen(false)} 
+                            className={dropdownItemClasses}
+                          >
                             Profile
                           </Link>
                         </li>
                         <li>
-                          <button onClick={() => { logout(); setIsProfileOpen(false); }} style={dropdownButtonStyle}>
+                          <button 
+                            onClick={() => { logout(); setIsProfileOpen(false); }} 
+                            className={dropdownItemClasses}
+                          >
                             Logout
                           </button>
                         </li>
@@ -144,16 +132,15 @@ export default function UserHeader() {
                   )}
                 </div>
               ) : (
-                // ... (Sign In Link JSX) ...
+                // If logged out, show Sign In link
                 <Link 
                   to="/signin" 
-                  style={{ textDecoration: 'none', fontWeight: 600, color: '#333' }}
+                  className="text-gray-700 no-underline dark:text-gray-200 font-semibold"
                 >
                   Sign In
                 </Link>
               )}
             </div>
-            
           </div>
         </div>
       </header>
@@ -161,7 +148,7 @@ export default function UserHeader() {
       {/* Render the Mobile Menu */}
       <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
 
-      {/* 4. Render the SearchModal */}
+      {/* Render the SearchModal */}
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );

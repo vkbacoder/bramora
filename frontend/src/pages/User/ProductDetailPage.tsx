@@ -1,11 +1,11 @@
-import  { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import { Product } from '../../components/User/ProductCard'; // Import the type
-// import { useCart } from '../../context/CartContext'; // We will add this later
+import { useCart } from '../../context/CartContext'; // 1. Import useCart
 
 // --- Dummy Data ---
-// In a real app, you'd fetch this from your API based on the `id`
+// (This remains the same)
 const dummyProductsList: (Product & { description: string, category: string, stock: number, images: string[] })[] = [
   { 
     id: 1, 
@@ -18,40 +18,40 @@ const dummyProductsList: (Product & { description: string, category: string, sto
     stock: 50,
     images: [
       '/images/products/1.png',
-      '/images/products/1-thumb-2.png', // Placeholder thumbnail
-      '/images/products/1-thumb-3.png', // Placeholder thumbnail
+      '/images/products/1-thumb-2.png',
+      '/images/products/1-thumb-3.png',
     ]
   },
-  // ... add other products from your ShopPage dummy data
+  // ... add other products
 ];
 // --- End Dummy Data ---
 
 export default function ProductDetailPage() {
-  const { id } = useParams<{ id: string }>(); // Get product ID from URL
+  const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<typeof dummyProductsList[0] | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState('');
-  // const { addToCart } = useCart(); // For when you build CartContext
+  
+  // 2. Get the addToCart function
+  const { addToCart } = useCart(); 
 
   useEffect(() => {
-    // --- Simulate API Fetch ---
     setLoading(true);
     setTimeout(() => {
-      // Find the product in our dummy list
       const foundProduct = dummyProductsList.find(p => p.id.toString() === id);
       if (foundProduct) {
         setProduct(foundProduct);
-        setActiveImage(foundProduct.images[0]); // Set the default large image
+        setActiveImage(foundProduct.images[0]);
       }
       setLoading(false);
-    }, 300); // Simulate network delay
+    }, 300);
   }, [id]);
 
   const handleAddToCart = () => {
     if (!product) return;
-    // addToCart(product, quantity); // This will be the real logic
-    console.log(`Added ${quantity} of ${product.name} to cart`);
+    // 3. Use the real function
+    addToCart(product, quantity);
     alert(`${quantity} ${product.name} added to cart!`);
   };
 
@@ -59,130 +59,123 @@ export default function ProductDetailPage() {
   const decrementQuantity = () => setQuantity(q => (q > 1 ? q - 1 : 1));
 
   if (loading) {
-    return <div style={{ padding: '60px 20px', textAlign: 'center' }}>Loading product...</div>;
+    return (
+      <div className="py-16 text-center text-lg text-gray-700 dark:text-gray-300">
+        Loading product...
+      </div>
+    );
   }
 
   if (!product) {
     return (
-      <div style={{ padding: '60px 20px', textAlign: 'center' }}>
-        <h2>Product not found.</h2>
-        <Link to="/shop">Back to Shop</Link>
+      <div className="py-16 text-center">
+        <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
+          Product not found.
+        </h2>
+        <Link to="/shop" className="mt-4 inline-block text-lg text-green-600 hover:underline dark:text-green-400">
+          Back to Shop
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="product-detail-page" style={{ padding: '40px 20px', maxWidth: '1200px', margin: '0 auto' }}>
+    <div className="product-detail-page mx-auto max-w-6xl px-5 py-10">
       
       {/* Breadcrumbs */}
-      <nav style={{ marginBottom: '20px', fontSize: '14px', color: '#555' }}>
-        <Link to="/">Home</Link> / <Link to="/shop">Shop</Link> / <span>{product.name}</span>
+      <nav className="mb-5 text-sm text-gray-500 dark:text-gray-400">
+        <Link to="/" className="hover:underline">Home</Link>
+        <span className="mx-2">/</span>
+        <Link to="/shop" className="hover:underline">Shop</Link>
+        <span className="mx-2">/</span>
+        <span className="font-medium text-gray-800 dark:text-white">{product.name}</span>
       </nav>
 
       {/* Main Content (2-column layout) */}
-      <div className="md:flex-row" style={{ 
-        display: 'flex', 
-        flexDirection: 'column', // Mobile-first
-        gap: '40px' 
-      }}>
+      <div className="flex flex-col gap-10 md:flex-row">
 
         {/* 1. Image Gallery */}
-        <div className="product-images md:w-1/2" style={{ flex: 1 }}>
-          <div className="main-image" style={{ border: '1px solid #eee', borderRadius: '8px', overflow: 'hidden', marginBottom: '16px' }}>
-            <img src={activeImage || product.imageUrl} alt={product.name} style={{ width: '100%', height: 'auto', objectFit: 'cover' }} />
+        <div className="product-images flex-1 md:w-1/2">
+          <div className="main-image mb-4 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
+            <img 
+              src={activeImage || product.imageUrl} 
+              alt={product.name} 
+              className="h-auto w-full object-cover" 
+            />
           </div>
-          <div className="thumbnails" style={{ display: 'flex', gap: '10px' }}>
+          <div className="thumbnails flex gap-3">
             {product.images.map((img, index) => (
               <img 
                 key={index} 
                 src={img} 
                 alt={`thumbnail ${index + 1}`}
                 onClick={() => setActiveImage(img)}
-                style={{ 
-                  width: '80px', 
-                  height: '80px', 
-                  objectFit: 'cover', 
-                  borderRadius: '8px', 
-                  border: activeImage === img ? '2px solid #059669' : '2px solid #eee',
-                  cursor: 'pointer' 
-                }}
+                className={`h-20 w-20 cursor-pointer rounded-lg border-2 object-cover
+                  ${activeImage === img ? 'border-green-600' : 'border-gray-200 dark:border-gray-700'}
+                `}
               />
             ))}
           </div>
         </div>
 
         {/* 2. Product Info & Actions */}
-        <div className="product-info md:w-1/2" style={{ flex: 1 }}>
-          <h1 style={{ fontSize: '36px', fontWeight: 700, marginBottom: '16px' }}>{product.name}</h1>
+        <div className="product-info flex-1 md:w-1/2">
+          <h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">{product.name}</h1>
           
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '16px 0' }}>
-            <span style={{ display: 'flex', alignItems: 'center', color: '#f59e0b' }}>
+          <div className="my-4 flex items-center gap-2">
+            <span className="flex items-center text-amber-500">
               <Icon icon="mdi:star" />
               <Icon icon="mdi:star" />
               <Icon icon="mdi:star" />
               <Icon icon="mdi:star" />
               <Icon icon="mdi:star" />
-              <span style={{ marginLeft: '8px', color: '#333' }}>({product.rating?.toFixed(1)})</span>
             </span>
+            <span className="ml-2 text-gray-700 dark:text-gray-300">({product.rating?.toFixed(1)})</span>
           </div>
           
-          <div style={{ fontSize: '28px', fontWeight: 700, color: '#059669', marginBottom: '20px' }}>
+          <div className="mb-5 text-3xl font-bold text-green-600 dark:text-green-400">
             ${product.price.toFixed(2)}
           </div>
           
-          <p style={{ fontSize: '16px', color: '#555', lineHeight: 1.7, marginBottom: '30px' }}>
+          <p className="mb-8 leading-relaxed text-gray-600 dark:text-gray-300">
             {product.description}
           </p>
           
           {/* Actions */}
-          <div style={{ display: 'flex', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div className="flex flex-wrap items-center gap-5">
             {/* Quantity */}
-            <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #ccc', borderRadius: '8px' }}>
-              <button onClick={decrementQuantity} style={{ background: 'none', border: 'none', padding: '12px 16px', cursor: 'pointer', fontSize: '18px' }}>-</button>
-              <span style={{ padding: '8px', fontWeight: 600, minWidth: '40px', textAlign: 'center', fontSize: '18px' }}>
+            <div className="flex items-center rounded-lg border border-gray-300 dark:border-gray-600">
+              <button onClick={decrementQuantity} className="cursor-pointer border-none bg-transparent p-3 text-lg text-gray-700 dark:text-gray-200">-</button>
+              <span className="min-w-[40px] px-2 text-center text-lg font-semibold text-gray-900 dark:text-white">
                 {quantity}
               </span>
-              <button onClick={incrementQuantity} style={{ background: 'none', border: 'none', padding: '12px 16px', cursor: 'pointer', fontSize: '18px' }}>+</button>
+              <button onClick={incrementQuantity} className="cursor-pointer border-none bg-transparent p-3 text-lg text-gray-700 dark:text-gray-200">+</button>
             </div>
             
             {/* Add to Cart Button */}
             <button 
               onClick={handleAddToCart} 
-              style={{
-                padding: '14px 28px',
-                background: '#059669',
-                color: 'white',
-                border: 'none',
-                borderRadius: '8px',
-                fontSize: '18px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                flexGrow: 1
-              }}
+              className="flex-grow cursor-pointer rounded-lg bg-green-600 px-7 py-3.5 text-lg font-semibold text-white transition-colors hover:bg-green-700"
             >
               Add to Cart
             </button>
           </div>
 
           {/* Wishlist Button */}
-          <button style={{
-            background: 'none', 
-            border: 'none', 
-            cursor: 'pointer', 
-            marginTop: '20px', 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '8px',
-            fontSize: '16px',
-            color: '#555',
-          }}>
+          <button className="mt-5 flex cursor-pointer items-center gap-2 border-none bg-transparent text-base text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400">
             <Icon icon="mdi:heart-outline" fontSize={20} /> Add to Wishlist
           </button>
 
           {/* Meta Info */}
-          <div style={{ marginTop: '30px', borderTop: '1px solid #eee', paddingTop: '20px', color: '#555' }}>
-            <p style={{ margin: '8px 0' }}><strong>Category:</strong> {product.category}</p>
-            <p style={{ margin: '8px 0' }}><strong>Stock:</strong> {product.stock > 0 ? 'In Stock' : 'Out of Stock'}</p>
+          <div className="mt-8 border-t border-gray-200 pt-5 text-gray-600 dark:border-gray-700 dark:text-gray-400">
+            <p className="my-2">
+              <strong className="font-medium text-gray-800 dark:text-white">Category: </strong> 
+              {product.category}
+            </p>
+            <p className="my-2">
+              <strong className="font-medium text-gray-800 dark:text-white">Stock: </strong> 
+              {product.stock > 0 ? 'In Stock' : 'Out of Stock'}
+            </p>
           </div>
 
         </div>
