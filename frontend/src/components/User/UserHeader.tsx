@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
+import { useWishlist } from '../../context/WishlistContext'; // 1. Import useWishlist
 import { Icon } from '@iconify/react';
 import MobileMenu from './MobileMenu';
 import UserThemeToggle from './UserThemeToggle';
@@ -10,6 +11,7 @@ import SearchModal from './SearchModal';
 export default function UserHeader() {
   const { user, logout } = useAuth();
   const { cartCount } = useCart(); 
+  const { wishlistCount } = useWishlist(); // 2. Get the dynamic wishlist count
   
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -84,7 +86,8 @@ export default function UserHeader() {
             
             <Link to="/wishlist" className="flex items-center gap-1 no-underline">
               <Icon icon="mdi:heart-outline" fontSize={24} />
-              <span className="hidden font-semibold sm:block">(0)</span>
+              {/* 3. Use the dynamic wishlistCount */}
+              <span className="hidden font-semibold sm:block">({wishlistCount})</span>
             </Link>
 
             <Link to="/cart" className="flex items-center gap-1 no-underline">
@@ -141,6 +144,7 @@ export default function UserHeader() {
                 </Link>
               )}
             </div>
+            
           </div>
         </div>
       </header>

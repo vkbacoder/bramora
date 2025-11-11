@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import { Product } from '../../components/User/ProductCard'; // Import the type
-import { useCart } from '../../context/CartContext'; // 1. Import useCart
+import { useCart } from '../../context/CartContext'; 
+import { useWishlist } from '../../context/WishlistContext'; // 1. Import useWishlist
 
 // --- Dummy Data ---
 // (This remains the same)
@@ -33,8 +34,9 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState('');
   
-  // 2. Get the addToCart function
   const { addToCart } = useCart(); 
+  // 2. Get wishlist functions
+  const { addOrRemoveFromWishlist, isInWishlist } = useWishlist();
 
   useEffect(() => {
     setLoading(true);
@@ -50,13 +52,21 @@ export default function ProductDetailPage() {
 
   const handleAddToCart = () => {
     if (!product) return;
-    // 3. Use the real function
     addToCart(product, quantity);
     alert(`${quantity} ${product.name} added to cart!`);
   };
 
   const incrementQuantity = () => setQuantity(q => q + 1);
   const decrementQuantity = () => setQuantity(q => (q > 1 ? q - 1 : 1));
+
+  // 3. Check if item is in wishlist and create a handler
+  const isWishlisted = product ? isInWishlist(product.id) : false;
+
+  const handleWishlistToggle = () => {
+    if (product) {
+      addOrRemoveFromWishlist(product);
+    }
+  };
 
   if (loading) {
     return (
@@ -161,9 +171,18 @@ export default function ProductDetailPage() {
             </button>
           </div>
 
-          {/* Wishlist Button */}
-          <button className="mt-5 flex cursor-pointer items-center gap-2 border-none bg-transparent text-base text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400">
-            <Icon icon="mdi:heart-outline" fontSize={20} /> Add to Wishlist
+          {/* 4. UPDATED: Wishlist Button */}
+          <button 
+            onClick={handleWishlistToggle}
+            className={`mt-5 flex cursor-pointer items-center gap-2 border-none bg-transparent 
+                        text-base transition-colors
+                        ${isWishlisted 
+                          ? 'font-semibold text-red-500 hover:text-red-600' 
+                          : 'text-gray-600 hover:text-green-600 dark:text-gray-400 dark:hover:text-green-400'
+                        }`}
+          >
+            <Icon icon={isWishlisted ? "mdi:heart" : "mdi:heart-outline"} fontSize={20} /> 
+            {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
           </button>
 
           {/* Meta Info */}

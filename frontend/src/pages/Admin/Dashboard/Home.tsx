@@ -3,7 +3,8 @@ import MonthlySalesChart from "../../../components/Admin/ecommerce/MonthlySalesC
 import StatisticsChart from "../../../components/Admin/ecommerce/StatisticsChart";
 import MonthlyTarget from "../../../components/Admin/ecommerce/MonthlyTarget";
 import RecentOrders from "../../../components/Admin/ecommerce/RecentOrders";
-import DemographicCard from "../../../components/Admin/ecommerce/DemographicCard";
+// 1. Import your new component
+import TopProductsCard from "../../../components/Admin/ecommerce/TopProductsCard";
 import PageMeta from "../../../components/Common/PageMeta";
 
 export default function Home() {
@@ -16,7 +17,6 @@ export default function Home() {
       <div className="grid grid-cols-12 gap-4 md:gap-6">
         <div className="col-span-12 space-y-6 xl:col-span-7">
           <EcommerceMetrics />
-
           <MonthlySalesChart />
         </div>
 
@@ -29,7 +29,8 @@ export default function Home() {
         </div>
 
         <div className="col-span-12 xl:col-span-5">
-          <DemographicCard />
+          {/* 2. Replace DemographicCard with TopProductsCard */}
+          <TopProductsCard />
         </div>
 
         <div className="col-span-12 xl:col-span-7">

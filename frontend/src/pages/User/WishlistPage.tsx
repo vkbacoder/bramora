@@ -1,20 +1,19 @@
 import { Link } from 'react-router-dom';
 import ProductCard, { Product } from '../../components/User/ProductCard';
-
-// Dummy data for now. This will come from a WishlistContext later.
-const dummyWishlistItems: Product[] = [
-  { id: 3, name: 'Seasoned Mint', price: 12.00, imageUrl: '/images/products/3.png', rating: 5 },
-  { id: 7, name: 'Fresh Lemon', price: 7.00, imageUrl: '/images/products/7.png', rating: 3 },
-];
+import { useWishlist } from '../../context/WishlistContext'; // 1. Import useWishlist
 
 export default function WishlistPage() {
+  // 2. Get live wishlistItems
+  const { wishlistItems } = useWishlist();
+
   return (
     <div className="wishlist-page mx-auto max-w-6xl px-5 py-10">
       <h1 className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">
         Your Wishlist
       </h1>
       
-      {dummyWishlistItems.length === 0 ? (
+      {/* 3. Check live wishlistItems */}
+      {wishlistItems.length === 0 ? (
         <div className="rounded-lg bg-gray-50 px-5 py-16 text-center dark:bg-gray-800">
           <h2 className="text-2xl text-gray-600 dark:text-gray-400">
             Your wishlist is empty.
@@ -31,7 +30,8 @@ export default function WishlistPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {dummyWishlistItems.map(product => (
+          {/* 4. Map over live wishlistItems */}
+          {wishlistItems.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

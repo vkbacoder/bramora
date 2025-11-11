@@ -10,17 +10,20 @@ import App from "./App.tsx";
 import { AppWrapper } from "./components/Common/PageMeta.tsx";
 import { ThemeProvider } from "./context/ThemeContext.tsx";
 import { AuthProvider } from "./context/AuthContext.tsx";
-import { CartProvider } from "./context/CartContext.tsx"; // 1. Import CartProvider
+import { CartProvider } from "./context/CartContext.tsx";
+import { WishlistProvider } from "./context/WishlistContext.tsx"; // 1. Import WishlistProvider
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Router>
       <ThemeProvider>
         <AuthProvider>
-          <CartProvider> {/* 2. Wrap your app with CartProvider */}
-            <AppWrapper>
-              <App />
-            </AppWrapper>
+          <CartProvider>
+            <WishlistProvider> {/* 2. Wrap your app */}
+              <AppWrapper>
+                <App />
+              </AppWrapper>
+            </WishlistProvider>
           </CartProvider>
         </AuthProvider>
       </ThemeProvider>
