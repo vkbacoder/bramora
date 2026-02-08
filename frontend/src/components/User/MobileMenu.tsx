@@ -57,7 +57,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       {/* Menu Drawer */}
       <div className={menuClasses}>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Brahmos</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Bramora</h2>
           <button onClick={onClose} className="text-gray-600 dark:text-gray-300">
             <Icon icon="mdi:close" fontSize={28} />
           </button>

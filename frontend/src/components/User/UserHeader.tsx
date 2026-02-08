@@ -47,7 +47,7 @@ export default function UserHeader() {
 
           {/* Logo */}
           <Link to="/" className="text-2xl font-extrabold text-gray-900 dark:text-white">
-            Brahmos
+            Bramora
           </Link>
 
           {/* Desktop Navigation (Desktop Only) */}

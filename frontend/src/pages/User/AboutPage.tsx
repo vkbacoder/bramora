@@ -10,7 +10,7 @@ const MissionSection = () => (
         Bringing the Farm to Your Table
       </h2>
       <p className="text-lg text-gray-600 leading-relaxed dark:text-gray-300">
-        At Brahmos, we believe in the power of fresh, local food. Our mission is to
+        At Bramora, we believe in the power of fresh, local food. Our mission is to
         connect our community directly with the hardworking local farmers who grow
         our food. We are passionate about providing you with the freshest,
         highest-quality produce while supporting a sustainable local food economy.
