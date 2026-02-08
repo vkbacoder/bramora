@@ -25,38 +25,43 @@ export default function Hero() {
 
         {/* Center Image (Person) */}
         <div className="flex justify-center md:col-span-4">
-          {/* Placeholder for your image */}
-          <div className="flex h-80 w-60 items-center justify-center rounded-lg bg-gray-200 text-gray-500 dark:bg-gray-700">
-            
+          <div className="relative flex h-80 w-60 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
+             <img 
+               src="/images/hero/hero-image.png" 
+               alt="Hero" 
+               className="absolute bottom-0 max-h-96 w-auto object-contain drop-shadow-xl"
+             />
           </div>
         </div>
 
         {/* Right Boxes */}
         <div className="flex flex-col gap-6 md:col-span-3">
-          <div className="flex items-center gap-4 rounded-lg bg-white p-4 shadow-lg dark:bg-gray-700">
-            {/* Placeholder for image */}
-            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-gray-600">
-              [Img]
-            </div>
+          <div className="flex items-center gap-4 rounded-lg bg-white p-4 shadow-lg transition-transform hover:-translate-y-1 dark:bg-gray-700">
+            <img 
+              src="/images/product/product-01.jpg" 
+              alt="Healthy Food"
+              className="h-16 w-16 flex-shrink-0 rounded-full object-cover border-2 border-green-100"
+            />
             <div>
               <h4 className="font-semibold text-lg text-gray-800 dark:text-white">
                 Healthy Organic Food
               </h4>
-              <Link to="/shop" className="text-sm font-medium text-green-600 dark:text-green-400">
+              <Link to="/shop" className="text-sm font-medium text-green-600 dark:text-green-400 hover:underline">
                 Shop Now
               </Link>
             </div>
           </div>
-          <div className="flex items-center gap-4 rounded-lg bg-white p-4 shadow-lg dark:bg-gray-700">
-            {/* Placeholder for image */}
-            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-gray-600">
-              [Img]
-            </div>
+          <div className="flex items-center gap-4 rounded-lg bg-white p-4 shadow-lg transition-transform hover:-translate-y-1 dark:bg-gray-700">
+            <img 
+              src="/images/product/product-02.jpg" 
+              alt="Fresh Food"
+              className="h-16 w-16 flex-shrink-0 rounded-full object-cover border-2 border-green-100"
+            />
             <div>
               <h4 className="font-semibold text-lg text-gray-800 dark:text-white">
                 Fresh Organic Food
               </h4>
-              <Link to="/shop" className="text-sm font-medium text-green-600 dark:text-green-400">
+              <Link to="/shop" className="text-sm font-medium text-green-600 dark:text-green-400 hover:underline">
                 Shop Now
               </Link>
             </div>

@@ -1,7 +1,7 @@
-import PageBreadcrumb from "../../components/common/PageBreadCrumb";
-import ComponentCard from "../../components/common/ComponentCard";
+import PageBreadcrumb from "../../components/Common/PageBreadCrumb";
+import ComponentCard from "../../components/Common/ComponentCard";
 import Alert from "../../components/Admin/ui/alert/Alert";
-import PageMeta from "../../components/common/PageMeta";
+import PageMeta from "../../components/Common/PageMeta";
 
 export default function Alerts() {
   return (

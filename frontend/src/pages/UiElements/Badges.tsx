@@ -1,8 +1,8 @@
-import PageBreadcrumb from "../../components/common/PageBreadCrumb";
+import PageBreadcrumb from "../../components/Common/PageBreadCrumb";
 import Badge from "../../components/Admin/ui/badge/Badge";
 import { PlusIcon } from "../../icons";
-import PageMeta from "../../components/common/PageMeta";
-import ComponentCard from "../../components/common/ComponentCard";
+import PageMeta from "../../components/Common/PageMeta";
+import ComponentCard from "../../components/Common/ComponentCard";
 
 export default function Badges() {
   return (

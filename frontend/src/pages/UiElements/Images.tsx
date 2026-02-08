@@ -1,9 +1,9 @@
-import PageBreadcrumb from "../../components/common/PageBreadCrumb";
+import PageBreadcrumb from "../../components/Common/PageBreadCrumb";
 import ResponsiveImage from "../../components/Admin/ui/images/ResponsiveImage";
 import TwoColumnImageGrid from "../../components/Admin/ui/images/TwoColumnImageGrid";
 import ThreeColumnImageGrid from "../../components/Admin/ui/images/ThreeColumnImageGrid";
-import ComponentCard from "../../components/common/ComponentCard";
-import PageMeta from "../../components/common/PageMeta";
+import ComponentCard from "../../components/Common/ComponentCard";
+import PageMeta from "../../components/Common/PageMeta";
 
 export default function Images() {
   return (

@@ -82,8 +82,12 @@ export default function DealsOfTheWeek() {
         {/* Right Image */}
         <div className="flex-1">
           {/* Placeholder for your image */}
-          <div className="flex h-80 w-full items-center justify-center rounded-lg bg-gray-200 text-gray-500 dark:bg-gray-700">
-            
+          <div className="flex h-96 w-full items-center justify-center rounded-lg bg-green-50 dark:bg-gray-700">
+             <img 
+               src="/images/hero/hero-image.png" 
+               alt="Deals of the Week" 
+               className="h-full w-auto object-contain drop-shadow-xl"
+             />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product } from '../components/User/ProductCard';
+import { Product } from '../types/product';
 
 // Define what a cart item looks like
 export interface CartItem extends Product {

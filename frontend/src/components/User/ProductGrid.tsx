@@ -1,18 +1,33 @@
-import ProductCard, { Product } from './ProductCard'; // 1. Import ProductCard
-
-// 2. Updated dummy data to match the Product interface
-const dummyProducts: Product[] = [
-  { id: 1, name: 'Seasoned Carrot', price: 10.00, imageUrl: '/images/products/1.png', rating: 5 },
-  { id: 2, name: 'Lemon/Lime Slices', price: 8.00, imageUrl: '/images/products/2.png', rating: 4 },
-  { id: 3, name: 'Seasoned Mint', price: 12.00, imageUrl: '/images/products/3.png', rating: 5 },
-  { id: 4, name: 'Broccoli', price: 9.00, imageUrl: '/images/products/4.png', rating: 5 },
-  { id: 5, name: 'Organic Oranges', price: 11.00, imageUrl: '/images/products/5.png', rating: 4 },
-  { id: 6, name: 'Avocado', price: 10.00, imageUrl: '/images/products/6.png', rating: 5 },
-  { id: 7, name: 'Fresh Lemon', price: 7.00, imageUrl: '/images/products/7.png', rating: 3 },
-  { id: 8, name: 'Red Tomatoes', price: 13.00, imageUrl: '/images/products/8.png', rating: 5 },
-];
+import { useState, useEffect } from 'react';
+import ProductCard from './ProductCard';
+import { getProducts } from '../../api/products';
+import { Product } from '../../types/product';
+import Loader from '../../components/Common/Loader';
 
 export default function ProductGrid() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await getProducts();
+        // Take only the first 8 products for the home page
+        setProducts(response.data.slice(0, 8));
+      } catch (err) {
+        console.error("Failed to fetch products for home page", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
+  if (loading) {
+    return <div className="py-20 flex justify-center"><Loader /></div>;
+  }
+
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
@@ -20,7 +35,7 @@ export default function ProductGrid() {
         {/* Header and Filters */}
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Our Popular Products</h2>
-          <div className="mt-6 flex justify-center gap-6">
+          <div className="mt-6 flex justify-center gap-6 flex-wrap">
             <button className="border-b-2 border-green-600 font-medium text-green-600 dark:border-green-400 dark:text-green-400">
               All
             </button>
@@ -39,12 +54,18 @@ export default function ProductGrid() {
           </div>
         </div>
 
-        {/* 3. Product Grid - now uses ProductCard */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {dummyProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {/* Product Grid */}
+        {products.length > 0 ? (
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-gray-500">
+            No products found. Start adding some!
+          </div>
+        )}
 
       </div>
     </section>

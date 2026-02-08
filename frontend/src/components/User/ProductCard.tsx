@@ -1,15 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { useCart } from '../../context/CartContext'; // 1. Import useCart
-
-// Define the shape of a product
-export interface Product {
-  id: string | number;
-  name: string;
-  price: number;
-  imageUrl: string; // URL to the product image
-  rating?: number; // Optional rating
-}
+import { useCart } from '../../context/CartContext';
+import { Product } from '../../types/product';
 
 interface ProductCardProps {
   product: Product;
@@ -32,9 +24,9 @@ export default function ProductCard({ product }: ProductCardProps) {
       
       <Link to={`/product/${product.id}`} className="no-underline">
         <img 
-          src={product.imageUrl} 
+          src={product.image_url || '/images/product/1.png'} 
           alt={product.name} 
-          className="h-48 w-full object-cover" // 200px is h-50, 192px is h-48. h-48 is standard.
+          className="h-48 w-full object-cover" 
         />
         <div className="p-4">
           <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">

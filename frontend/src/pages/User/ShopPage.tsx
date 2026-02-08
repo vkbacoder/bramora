@@ -1,19 +1,34 @@
-import ProductCard, { Product } from '../../components/User/ProductCard';
+import { useState, useEffect } from 'react';
+import ProductCard from '../../components/User/ProductCard';
 import SearchBar from '../../components/User/SearchBar';
-
-// Dummy data for now
-const dummyProducts: Product[] = [
-  { id: 1, name: 'Seasoned Carrot', price: 10.00, imageUrl: '/images/products/1.png', rating: 5 },
-  { id: 2, name: 'Lemon/Lime Slices', price: 8.00, imageUrl: '/images/products/2.png', rating: 4 },
-  { id: 3, name: 'Seasoned Mint', price: 12.00, imageUrl: '/images/products/3.png', rating: 5 },
-  { id: 4, name: 'Broccoli', price: 9.00, imageUrl: '/images/products/4.png', rating: 5 },
-  { id: 5, name: 'Organic Oranges', price: 11.00, imageUrl: '/images/products/5.png', rating: 4 },
-  { id: 6, name: 'Avocado', price: 10.00, imageUrl: '/images/products/6.png', rating: 5 },
-  { id: 7, name: 'Fresh Lemon', price: 7.00, imageUrl: '/images/products/7.png', rating: 3 },
-  { id: 8, name: 'Red Tomatoes', price: 13.00, imageUrl: '/images/products/8.png', rating: 5 },
-];
+import { getProducts } from '../../api/products';
+import { Product } from '../../types/product';
+import Loader from '../../components/Common/Loader';
 
 export default function ProductListPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await getProducts();
+        setProducts(response.data);
+      } catch (err) {
+        setError('Failed to load products');
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
+  if (loading) return <div className="flex h-screen items-center justify-center"><Loader /></div>;
+  if (error) return <div className="flex h-screen items-center justify-center text-red-500">{error}</div>;
+
   return (
     <div className="product-list-page">
       {/* 1. Page Header & Search */}
@@ -63,7 +78,7 @@ export default function ProductListPage() {
         {/* 3. Product Grid */}
         <main className="flex-grow">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {dummyProducts.map(product => (
+            {products.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

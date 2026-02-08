@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 
 // Dummy data for categories
 const categories = [
-  { name: 'Vegetables', img: 'vegetables.png', link: '/shop/vegetables' },
-  { name: 'Fish Meat', img: 'fish.png', link: '/shop/fish' },
-  { name: 'Carrots', img: 'carrots.png', link: '/shop/carrots' },
-  { name: 'Apples', img: 'apples.png', link: '/shop/apples' },
-  { name: 'Eggs', img: 'eggs.png', link: '/shop/eggs' },
-  { name: 'Meat', img: 'meat.png', link: '/shop/meat' },
+  { name: 'Vegetables', img: '/images/product/product-01.jpg', link: '/shop?category=Vegetables' },
+  { name: 'Fish Meat', img: '/images/product/product-02.jpg', link: '/shop?category=Fish%20Meat' },
+  { name: 'Carrots', img: '/images/product/product-03.jpg', link: '/shop?category=Carrots' },
+  { name: 'Apples', img: '/images/product/product-04.jpg', link: '/shop?category=Apples' },
+  { name: 'Eggs', img: '/images/product/product-05.jpg', link: '/shop?category=Eggs' },
+  { name: 'Meat', img: '/images/product/product-06.jpg', link: '/shop?category=Meat' },
 ];
 
 export default function CategoryList() {
@@ -40,8 +40,16 @@ export default function CategoryList() {
               className="block rounded-lg bg-gray-50 p-6 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-700 dark:hover:bg-gray-600"
             >
               {/* Image Placeholder */}
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gray-200 text-sm text-gray-500 dark:bg-gray-500 dark:text-gray-200">
-                [Img]
+              {/* Image */}
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gray-200 text-sm text-gray-500 dark:bg-gray-500 dark:text-gray-200 overflow-hidden">
+                <img 
+                  src={category.img} 
+                  alt={category.name} 
+                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = 'https://placehold.co/100x100?text=No+Img';
+                  }}
+                />
               </div>
               <h4 className="mt-4 text-lg font-semibold text-gray-800 dark:text-white">
                 {category.name}

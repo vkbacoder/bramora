@@ -1,53 +1,55 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { Product } from '../../components/User/ProductCard'; // Import the type
 import { useCart } from '../../context/CartContext'; 
-import { useWishlist } from '../../context/WishlistContext'; // 1. Import useWishlist
+import { useWishlist } from '../../context/WishlistContext';
+import { getProduct } from '../../api/products';
+import { Product } from '../../types/product';
+import Loader from '../../components/Common/Loader';
 
-// --- Dummy Data ---
-// (This remains the same)
-const dummyProductsList: (Product & { description: string, category: string, stock: number, images: string[] })[] = [
-  { 
-    id: 1, 
-    name: 'Seasoned Carrot', 
-    price: 10.00, 
-    imageUrl: '/images/products/1.png', 
-    rating: 5,
-    description: 'A delicious and fresh seasoned carrot, sourced directly from local farmers. Perfect for salads, roasting, or as a healthy snack. 100% organic and packed with vitamins.',
-    category: 'Vegetables',
-    stock: 50,
-    images: [
-      '/images/products/1.png',
-      '/images/products/1-thumb-2.png',
-      '/images/products/1-thumb-3.png',
-    ]
-  },
-  // ... add other products
-];
-// --- End Dummy Data ---
+// Extend Product interface locally if needed for UI-specific logic (e.g. mock images)
+interface ProductDetail extends Product {
+  stock?: number;
+  images?: string[];
+}
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [product, setProduct] = useState<typeof dummyProductsList[0] | null>(null);
+  const [product, setProduct] = useState<ProductDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState('');
   
   const { addToCart } = useCart(); 
-  // 2. Get wishlist functions
   const { addOrRemoveFromWishlist, isInWishlist } = useWishlist();
 
   useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      const foundProduct = dummyProductsList.find(p => p.id.toString() === id);
-      if (foundProduct) {
-        setProduct(foundProduct);
-        setActiveImage(foundProduct.images[0]);
+    const fetchProduct = async () => {
+      if (!id) return;
+      setLoading(true);
+      try {
+        const response = await getProduct(Number(id));
+        const fetchedProduct = response.data;
+        
+        // Adapt backend data to UI expectations (mocking missing fields for now)
+        const adaptedProduct: ProductDetail = {
+          ...fetchedProduct,
+          stock: 50, // Mock stock
+          images: [fetchedProduct.image_url || '/images/product/1.png', '/images/product/1-thumb-2.png', '/images/product/1-thumb-3.png'] // Mock gallery
+        };
+
+        setProduct(adaptedProduct);
+        setActiveImage(adaptedProduct.images![0]);
+      } catch (err) {
+        console.error("Failed to fetch product", err);
+        setError("Failed to load product.");
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
-    }, 300);
+    };
+
+    fetchProduct();
   }, [id]);
 
   const handleAddToCart = () => {
@@ -59,7 +61,6 @@ export default function ProductDetailPage() {
   const incrementQuantity = () => setQuantity(q => q + 1);
   const decrementQuantity = () => setQuantity(q => (q > 1 ? q - 1 : 1));
 
-  // 3. Check if item is in wishlist and create a handler
   const isWishlisted = product ? isInWishlist(product.id) : false;
 
   const handleWishlistToggle = () => {
@@ -68,13 +69,8 @@ export default function ProductDetailPage() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="py-16 text-center text-lg text-gray-700 dark:text-gray-300">
-        Loading product...
-      </div>
-    );
-  }
+  if (loading) return <div className="flex h-screen items-center justify-center"><Loader /></div>;
+  if (error) return <div className="flex h-screen items-center justify-center text-red-500">{error}</div>;
 
   if (!product) {
     return (
@@ -108,13 +104,13 @@ export default function ProductDetailPage() {
         <div className="product-images flex-1 md:w-1/2">
           <div className="main-image mb-4 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
             <img 
-              src={activeImage || product.imageUrl} 
+              src={activeImage || product.image_url} 
               alt={product.name} 
               className="h-auto w-full object-cover" 
             />
           </div>
           <div className="thumbnails flex gap-3">
-            {product.images.map((img, index) => (
+            {product.images?.map((img, index) => (
               <img 
                 key={index} 
                 src={img} 
@@ -140,7 +136,7 @@ export default function ProductDetailPage() {
               <Icon icon="mdi:star" />
               <Icon icon="mdi:star" />
             </span>
-            <span className="ml-2 text-gray-700 dark:text-gray-300">({product.rating?.toFixed(1)})</span>
+            <span className="ml-2 text-gray-700 dark:text-gray-300">({product.rating?.toFixed(1) || '0.0'})</span>
           </div>
           
           <div className="mb-5 text-3xl font-bold text-green-600 dark:text-green-400">
@@ -148,7 +144,7 @@ export default function ProductDetailPage() {
           </div>
           
           <p className="mb-8 leading-relaxed text-gray-600 dark:text-gray-300">
-            {product.description}
+            {product.description || 'No description available.'}
           </p>
           
           {/* Actions */}
@@ -189,11 +185,11 @@ export default function ProductDetailPage() {
           <div className="mt-8 border-t border-gray-200 pt-5 text-gray-600 dark:border-gray-700 dark:text-gray-400">
             <p className="my-2">
               <strong className="font-medium text-gray-800 dark:text-white">Category: </strong> 
-              {product.category}
+              {product.category || 'Uncategorized'}
             </p>
             <p className="my-2">
               <strong className="font-medium text-gray-800 dark:text-white">Stock: </strong> 
-              {product.stock > 0 ? 'In Stock' : 'Out of Stock'}
+              {product.stock && product.stock > 0 ? 'In Stock' : 'Out of Stock'}
             </p>
           </div>
 

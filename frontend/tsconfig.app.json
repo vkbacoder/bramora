@@ -21,7 +21,12 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/app", "src/components/Admin/Layout", "src/components/NotFound", "src/components/Admin/Blog", "src/components/Auth/SocialSignUp.tsx", "src/components/Admin/Contact/ContactInfo", "src/components/Auth/SocialSignIn.tsx", "src/components/Admin/Contact/Form", "src/components/Admin/Contact/OfficeLocation", "src/components/Admin/SharedComponents", "src/components/Admin/Home", "src/components/Admin/nextauth", "src/components/Admin/Documentation"]
 }

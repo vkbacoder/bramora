@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import ProductCard, { Product } from '../../components/User/ProductCard';
+import ProductCard from '../../components/User/ProductCard';
 import { useWishlist } from '../../context/WishlistContext'; // 1. Import useWishlist
 
 export default function WishlistPage() {

@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
+import Breadcrumb from "@/components/Common/Breadcrumb";
 import { BreadcrumbLink } from "@/types/breadcrumb";
 
 interface HeroSubProps {

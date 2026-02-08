@@ -37,8 +37,8 @@ app.add_middleware(
 async def on_startup():
     async with engine.begin() as conn:
         # We'll use Alembic for tables, so we can comment this out
-        # await conn.run_sync(Base.metadata.create_all)
-        pass # Alembic handles table creation now
+        await conn.run_sync(Base.metadata.create_all)
+        # pass # Alembic handles table creation now
 
 
 # --- Include API Routers ---
